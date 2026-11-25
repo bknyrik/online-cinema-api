@@ -181,6 +181,11 @@ class PaymentModel(Base):
         OrderModel,
         back_populates="payments",
     )
+    payment_items = relationship(
+        "PaymentItemModel",
+        back_populates="payment",
+        cascade="all, delete-orphan"
+    )
 
 
 class PaymentItemModel(Base):
