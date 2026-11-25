@@ -74,3 +74,15 @@ class OrderItemRepository(AsyncBaseRepository[models.OrderItemModel]):
 
     def __init__(self) -> None:
         super().__init__(models.OrderItemModel)
+
+
+class PaymentRepository(AsyncBaseRepository[models.PaymentModel]):
+
+    def __init__(self) -> None:
+        super().__init__(models.PaymentModel)
+
+
+class PaymentItemRepository(AsyncBaseRepository[models.PaymentItemModel]):
+
+    def __init__(self) -> None:
+        super().__init__(models.PaymentItemModel)
