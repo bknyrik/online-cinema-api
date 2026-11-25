@@ -128,3 +128,9 @@ class OrderItemModel(Base):
         MovieModel,
         back_populates="order_items"
     )
+
+
+class PaymentStatusEnum(StrEnum):
+    SUCCESSFUL = auto()
+    CANCELED = auto()
+    REFUNDED = auto()
