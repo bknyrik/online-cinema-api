@@ -102,6 +102,11 @@ class UserModel(Base):
         back_populates="user",
         cascade="all, delete-orphan"
     )
+    payments = relationship(
+        shopping_models.PaymentModel,
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
 
 
 def get_expiration_date(td: timedelta = timedelta(days=1)) -> datetime:
