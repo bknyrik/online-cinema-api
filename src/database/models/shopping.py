@@ -134,3 +134,37 @@ class PaymentStatusEnum(StrEnum):
     SUCCESSFUL = auto()
     CANCELED = auto()
     REFUNDED = auto()
+
+
+class PaymentModel(Base):
+    __tablename__ = "payments"
+
+    id = sa.Column(sa.Integer, primary_key=True, index=True)
+    user_id = sa.Column(
+        sa.Integer,
+        sa.ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    order_id = sa.Column(
+        sa.Integer,
+        sa.ForeignKey("orders.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    created_at = sa.Column(
+        sa.DateTime(timezone=True),
+        server_default=sa.func.now(),
+        nullable=False
+    )
+    status = sa.Column(
+        sa.Enum(PaymentStatusEnum),
+        server_default=PaymentStatusEnum.SUCCESSFUL.upper(),
+        nullable=False
+    )
+    amount = sa.Column(
+        sa.DECIMAL(10, 2),
+        nullable=False
+    )
+    external_payment_id = sa.Column(
+        sa.String(255),
+        nullable=True
+    )
