@@ -6,7 +6,7 @@ from datetime import datetime
 from fastapi import Query
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
-from src.database.models.shopping import OrderStatusEnum
+from src.database.models.shopping import OrderStatusEnum, PaymentStatusEnum
 from src.schemas.cinema import GenreDetailResponseSchema
 from src.schemas.pagination import PaginationParams
 
@@ -123,3 +123,13 @@ class PaymentItemDetailSchema(BaseModel):
     id: int
     order_item_id: int
     price_at_payment: Decimal
+
+
+class PaymentDetailResponseSchema(BaseModel):
+    id: int
+    user_id: int
+    order_id: int
+    created_at: datetime
+    status: PaymentStatusEnum
+    amount: Decimal
+    external_payment_id: str | None
