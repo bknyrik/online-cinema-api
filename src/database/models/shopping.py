@@ -168,3 +168,12 @@ class PaymentModel(Base):
         sa.String(255),
         nullable=True
     )
+    user = relationship(
+        "UserModel",
+        back_populates="payments"
+    )
+    order = relationship(
+        OrderModel,
+        back_populates="payments",
+    )
+
