@@ -133,6 +133,11 @@ class OrderItemModel(Base):
         MovieModel,
         back_populates="order_items"
     )
+    payment_items = relationship(
+        "PaymentModel",
+        back_populates="order_item",
+        cascade="all, delete-orphan"
+    )
 
 
 class PaymentStatusEnum(StrEnum):
