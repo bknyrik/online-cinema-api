@@ -100,6 +100,11 @@ class OrderModel(Base):
         back_populates="order",
         cascade="all, delete-orphan"
     )
+    payments = relationship(
+        "PaymentModel",
+        back_populates="order",
+        casade="all, delete-orphan"
+    )
 
 
 class OrderItemModel(Base):
