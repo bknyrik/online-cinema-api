@@ -117,3 +117,9 @@ class OrderListQueryParams(PaginationParams):
 
 
 OrderListQuery = Annotated[OrderListQueryParams, Query()]
+
+
+class PaymentItemDetailSchema(BaseModel):
+    id: int
+    order_item_id: int
+    price_at_payment: Decimal
