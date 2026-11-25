@@ -182,3 +182,22 @@ class PaymentModel(Base):
         back_populates="payments",
     )
 
+
+class PaymentItemModel(Base):
+    __tablename__ = "payment_items"
+
+    id = sa.Column(sa.Integer, primary_key=True, index=True)
+    payment_id = sa.Column(
+        sa.Integer,
+        sa.ForeignKey("payments.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    order_item_id = sa.Column(
+        sa.Integer,
+        sa.ForeignKey("order_items.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    price_at_payment = sa.Column(
+        sa.DECIMAL(10, 2),
+        nullable=False
+    )
