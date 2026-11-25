@@ -201,3 +201,11 @@ class PaymentItemModel(Base):
         sa.DECIMAL(10, 2),
         nullable=False
     )
+    payment = relationship(
+        PaymentModel,
+        back_populates="payment_items"
+    )
+    order_item = relationship(
+        OrderItemModel,
+        back_populates="payment_items"
+    )
