@@ -134,7 +134,7 @@ class OrderItemModel(Base):
         back_populates="order_items"
     )
     payment_items = relationship(
-        "PaymentModel",
+        "PaymentItemModel",
         back_populates="order_item",
         cascade="all, delete-orphan"
     )
