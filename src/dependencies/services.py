@@ -116,6 +116,10 @@ OrderServiceDep = Annotated[
     shopping.OrderService,
     Depends()
 ]
+PaymentServiceDep = Annotated[
+    shopping.PaymentService,
+    Depends()
+]
 StripePaymentServiceDep = Annotated[
     payment.StripePaymentService,
     get_stripe_payment_service()
