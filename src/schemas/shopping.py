@@ -151,6 +151,10 @@ class PaymentListResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CurrentUserPaymentListResponseSchema(PaymentListResponseSchema):
+    payments: list[CurrentUserPaymentDetailResponseSchema]
+
+
 class PaymentListQueryParams(PaginationParams):
     filter_by_user_id: int
     filter_by_min_created_at: datetime
