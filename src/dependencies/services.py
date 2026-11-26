@@ -9,6 +9,7 @@ from src.services import (
     security,
     email_sender,
     s3,
+    payment,
     accounts,
     cinema,
     rating,
@@ -48,6 +49,10 @@ def get_s3_service() -> s3.S3Service:
         bucket_name=settings.AWS_BUCKET_NAME,
         region_name=settings.AWS_REGION_NAME
     )
+
+
+def get_stripe_payment_service() -> payment.StripePaymentService:
+    return payment.StripePaymentService(settings.STRIPE_API_KEY)
 
 
 PasswordSecurityServiceDep = Annotated[
@@ -110,4 +115,8 @@ CartItemServiceDep = Annotated[
 OrderServiceDep = Annotated[
     shopping.OrderService,
     Depends()
+]
+StripePaymentServiceDep = Annotated[
+    payment.StripePaymentService,
+    get_stripe_payment_service()
 ]
