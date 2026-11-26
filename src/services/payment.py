@@ -1,10 +1,16 @@
 import stripe
+from stripe.checkout import Session
 
 
 class StripeService:
 
     def __init__(self, stripe_api_key: str) -> None:
         self.client = stripe.StripeClient(stripe_api_key)
+
+    async def create_checkout_session(self, params: dict) -> Session:
+        return await self.client.v1.checkout.sessions.create_async(
+            params=params
+        )
 
     async def create_product(self, params: dict) -> stripe.Product:
         return await self.client.v1.products.create_async(
