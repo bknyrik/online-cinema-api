@@ -192,7 +192,10 @@ async def get_payment_list(
     )
 
 
-@router.get("/payments/me/", response_model=schemas.PaymentListResponseSchema)
+@router.get(
+    "/payments/me/",
+    response_model=schemas.CurrentUserPaymentListResponseSchema
+)
 async def get_current_user_payment_list(
     query_params: pagination.PaginationQuery,
     db: database.AsyncSessionDep,
