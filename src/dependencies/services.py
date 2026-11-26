@@ -120,7 +120,7 @@ PaymentServiceDep = Annotated[
     shopping.PaymentService,
     Depends()
 ]
-StripePaymentServiceDep = Annotated[
+StripeServiceDep = Annotated[
     payment.StripeService,
     Depends(get_stripe_payment_service)
 ]
