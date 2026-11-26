@@ -589,3 +589,27 @@ class PaymentService(
                     "clearing current user payment list"
                 )
             )
+
+    async def get_payment_detail(
+        self,
+        db: AsyncSession,
+        payment_id: int
+    ) -> models.PaymentModel:
+        try:
+            payment = await self.payment_repository.aget_by_id(
+                db=db,
+                id_=payment_id
+            )
+
+            self.validate_item_by_id_not_found(
+                item=payment,
+                id_=payment_id,
+                item_type="Payment"
+            )
+
+            return payment
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting payment detail"
+            )
