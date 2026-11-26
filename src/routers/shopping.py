@@ -222,3 +222,18 @@ async def clear_current_user_payment_list(
         db=db,
         current_user=current_user
     )
+
+
+@router.get(
+    "/payments/{payment_id}/",
+    response_model=schemas.PaymentDetailResponseSchema
+)
+async def get_payment_detail(
+    payment_id: int,
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep
+) -> models.PaymentModel:
+    return await payment_service.get_payment_detail(
+        db=db,
+        payment_id=payment_id
+    )
