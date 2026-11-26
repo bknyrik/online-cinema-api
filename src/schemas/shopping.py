@@ -145,3 +145,13 @@ class PaymentListResponseSchema(BaseModel):
     next: str | None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class PaymentListQueryParams(PaginationParams):
+    filter_by_user_id: int
+    filter_by_min_created_at: datetime
+    filter_by_max_created_at: datetime
+    filter_by_status: PaymentStatusEnum
+
+
+PaymentListQuery = Annotated[PaymentListQueryParams, Query()]
