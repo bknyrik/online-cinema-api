@@ -156,10 +156,10 @@ class CurrentUserPaymentListResponseSchema(PaymentListResponseSchema):
 
 
 class PaymentListQueryParams(PaginationParams):
-    filter_by_user_id: int
-    filter_by_min_created_at: datetime
-    filter_by_max_created_at: datetime
-    filter_by_status: PaymentStatusEnum
+    filter_by_user_id: int | None = Field(default=None)
+    filter_by_min_created_at: datetime | None = Field(default=None)
+    filter_by_max_created_at: datetime | None = Field(default=None)
+    filter_by_status: PaymentStatusEnum | None = Field(default=None)
 
 
 PaymentListQuery = Annotated[PaymentListQueryParams, Query()]
