@@ -1,7 +1,7 @@
 import stripe
 
 
-class StripePaymentService:
+class StripeService:
 
     def __init__(self, stripe_api_key: str) -> None:
         self.client = stripe.StripeClient(stripe_api_key)

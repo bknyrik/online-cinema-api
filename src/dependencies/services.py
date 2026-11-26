@@ -51,8 +51,8 @@ def get_s3_service() -> s3.S3Service:
     )
 
 
-def get_stripe_payment_service() -> payment.StripePaymentService:
-    return payment.StripePaymentService(settings.STRIPE_API_KEY)
+def get_stripe_payment_service() -> payment.StripeService:
+    return payment.StripeService(settings.STRIPE_API_KEY)
 
 
 PasswordSecurityServiceDep = Annotated[
@@ -121,6 +121,6 @@ PaymentServiceDep = Annotated[
     Depends()
 ]
 StripePaymentServiceDep = Annotated[
-    payment.StripePaymentService,
+    payment.StripeService,
     Depends(get_stripe_payment_service)
 ]
