@@ -567,3 +567,24 @@ class PaymentService(
                     "while getting current user payment list"
                 )
             )
+
+    async def clear_current_user_payment_list(
+        self,
+        db: AsyncSession,
+        current_user: UserModel
+    ) -> None:
+        try:
+            await self.payment_repository.adelete_by(
+                db=db,
+                expressions=[self.model_type.user_id == current_user.id]
+            )
+            await db.commit()
+        except SQLAlchemyError:
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=(
+                    "An error occurred while "
+                    "clearing current user payment list"
+                )
+            )
