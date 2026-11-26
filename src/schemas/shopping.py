@@ -133,7 +133,6 @@ class PaymentDetailResponseSchema(BaseModel):
     status: PaymentStatusEnum
     amount: Decimal
     external_payment_id: str | None
-    payment_items: list[PaymentItemDetailSchema]
 
     model_config = ConfigDict(from_attributes=True)
 
