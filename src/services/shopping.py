@@ -472,6 +472,53 @@ class PaymentService(
         self.payment_repository = repositories.PaymentRepository()
         self.payment_item_repository = repositories.PaymentRepository()
 
+    async def get_payment_list(
+        self,
+        db: AsyncSession,
+        query_params: dict
+    ) -> dict:
+        try:
+            pagination_data, filter_data = (
+                self.get_pagination_data(query_params),
+                self.get_filter_data(query_params)
+            )
+            limit, offset = self.get_limit_offset(pagination_data)
+            expressions = self.get_filter_expressions(filter_data)
+            total_payments = await self.payment_repository.acount(
+                db=db,
+                expressions=expressions
+            )
+            total_pages = self.get_total_pages(
+                total_items=total_payments,
+                per_page=pagination_data["per_page"]
+            )
+
+            payments = await self.payment_repository.aget_all(
+                db=db,
+                expressions=expressions,
+                limit=limit,
+                offset=offset
+            )
+
+            prev_page, next_page = self.get_prev_next_urls_pages(
+                "/api/shopping/payments/me/",
+                query_params=query_params,
+                page=pagination_data["page"],
+                total_pages=total_pages
+            )
+            return {
+                "payments": payments,
+                "total_payments": total_payments,
+                "total_pages": total_pages,
+                "prev": prev_page,
+                "next": next_page
+            }
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting payment list"
+            )
+
     async def get_current_user_payment_list(
         self,
         query_params: dict,
