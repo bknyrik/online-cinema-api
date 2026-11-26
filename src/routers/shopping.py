@@ -207,3 +207,18 @@ async def get_current_user_payment_list(
         db=db,
         current_user=current_user
     )
+
+
+@router.post(
+    "/payments/me/clear/",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+async def clear_current_user_payment_list(
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> None:
+    return await payment_service.clear_current_user_payment_list(
+        db=db,
+        current_user=current_user
+    )
