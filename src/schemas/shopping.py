@@ -137,6 +137,10 @@ class PaymentDetailResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class CurrentUserPaymentDetailResponseSchema(PaymentDetailResponseSchema):
+    user_id: int = Field(exclude=True)
+
+
 class PaymentListResponseSchema(BaseModel):
     payments: list[PaymentDetailResponseSchema]
     total_payments: int
