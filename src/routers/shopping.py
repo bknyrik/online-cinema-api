@@ -177,3 +177,17 @@ async def cancel_order(
         order_id=order_id,
         current_user=current_user
     )
+
+
+@router.get("/payments/me/", response_model=schemas.PaymentListResponseSchema)
+async def get_current_user_payment_list(
+    query_params: pagination.PaginationQuery,
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> dict:
+    return await payment_service.get_current_user_payment_list(
+        query_params=query_params.model_dump(),
+        db=db,
+        current_user=current_user
+    )
