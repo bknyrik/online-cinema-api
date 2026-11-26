@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     LINK_RESET_PASSWORD = (
         f"{os.getenv("ROOT_URL")}/api/accounts/users/reset_password/"
     )
+    STRIPE_API_KEY = os.getenv("STRIPE_API_KEY")
 
     class Config:
         env_file = ".env"
