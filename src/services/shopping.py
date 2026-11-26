@@ -464,6 +464,7 @@ class OrderService(
 
 class PaymentService(
     mixins.PaginationLimitOffsetMixin,
+    mixins.ModelItemsMixin,
     mixins.FilterItemsMixin
 ):
 
