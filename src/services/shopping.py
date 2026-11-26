@@ -460,3 +460,14 @@ class OrderService(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="An error occurred while canceling the order"
             )
+
+
+class PaymentService(
+    mixins.PaginationLimitOffsetMixin,
+    mixins.FilterItemsMixin
+):
+
+    def __init__(self) -> None:
+        self.model_type = models.PaymentModel
+        self.payment_repository = repositories.PaymentRepository()
+        self.payment_item_repository = repositories.PaymentRepository()
