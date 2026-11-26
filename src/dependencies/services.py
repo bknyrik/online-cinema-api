@@ -122,5 +122,5 @@ PaymentServiceDep = Annotated[
 ]
 StripePaymentServiceDep = Annotated[
     payment.StripePaymentService,
-    get_stripe_payment_service()
+    Depends(get_stripe_payment_service)
 ]
