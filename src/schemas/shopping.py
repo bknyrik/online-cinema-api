@@ -163,3 +163,7 @@ class PaymentListQueryParams(PaginationParams):
 
 
 PaymentListQuery = Annotated[PaymentListQueryParams, Query()]
+
+
+class PaymentCreateRequestSchema(BaseModel):
+    order_id: int
