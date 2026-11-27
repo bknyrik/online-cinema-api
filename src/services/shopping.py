@@ -472,7 +472,7 @@ class PaymentService(
     def __init__(self) -> None:
         self.model_type = models.PaymentModel
         self.payment_repository = repositories.PaymentRepository()
-        self.payment_item_repository = repositories.PaymentRepository()
+        self.payment_item_repository = repositories.PaymentItemRepository()
         self.order_repository = repositories.OrderRepository()
 
     async def get_payment_list(
