@@ -5,6 +5,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
+from src.settings import settings
 from src.database.models import shopping as models
 from src.database.models.accounts import UserModel
 from src.database.models.cinema import MovieModel
@@ -613,4 +614,78 @@ class PaymentService(
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="An error occurred while getting payment detail"
+            )
+
+    async def create_payment(
+        self,
+        db: AsyncSession,
+        data: dict,
+        stripe_service: payment.StripeService,
+        current_user: UserModel
+    ) -> models.PaymentModel:
+        try:
+            order = await self.order_repository.aget_by_id(
+                db=db,
+                id_=data["order_id"],
+                load_relationships=[
+                    joinedload(models.OrderModel.order_items)
+                    .joinedload(models.OrderItemModel.movie)
+                ]
+            )
+
+            self.validate_item_by_id_not_found(
+                item=order,
+                id_=data["order_id"],
+                item_type="Order"
+            )
+
+            line_items = [
+                {
+                    "price_data": {
+                        "currency": "usd",
+                        "product_data": {
+                            "name": order_item.movie.name,
+                            "description": order_item.movie.description
+                        },
+                        "unit_amount_decimal": order.total_amount,
+                    },
+                    "quantity": 1
+                }
+                for order_item in order.order_items
+            ]
+            checkout_session = await stripe_service.create_checkout_session(
+                params={
+                    "success_url": f"{settings.ROOT_URL}/",
+                    "line_items": line_items,
+                    "mode": "payment"
+                }
+            )
+            payment = await self.payment_repository.acreate(
+                db=db,
+                data={
+                    "user_id": order.user_id,
+                    "order_id": order.id,
+                    "external_payment_id": checkout_session.id,
+                    "amount": order.total_amount
+                }
+            )
+
+            for order_item in order.order_items:
+                await self.payment_item_repository.acreate(
+                    db=db,
+                    data={
+                        "payment_id": payment.id,
+                        "order_item_id": order_item.id,
+                        "price_at_payment": order_item.price_at_order
+                    }
+                )
+
+            order.status = "PAID"
+            await db.commit()
+            return payment
+        except SQLAlchemyError:
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while payment creation"
             )
