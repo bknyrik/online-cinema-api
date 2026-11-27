@@ -237,3 +237,23 @@ async def get_payment_detail(
         db=db,
         payment_id=payment_id
     )
+
+
+@router.post(
+    "/payments/",
+    response_model=schemas.PaymentDetailResponseSchema,
+    status_code=status.HTTP_201_CREATED
+)
+async def create_payment(
+    db: database.AsyncSessionDep,
+    data: schemas.PaymentCreateRequestSchema,
+    current_user: authentication.CurrentUserDep,
+    payment_service: services.PaymentServiceDep,
+    stripe_service: services.StripeServiceDep
+) -> models.PaymentModel:
+    return await payment_service.create_payment(
+        db=db,
+        data=data.model_dump(),
+        current_user=current_user,
+        stripe_service=stripe_service
+    )
