@@ -10,7 +10,7 @@ from src.database.models.accounts import UserModel
 from src.database.models.cinema import MovieModel
 from src.repositories import shopping as repositories
 from src.repositories.cinema import MovieRepository
-from src.services import mixins
+from src.services import mixins, payment
 
 
 class CartService(
@@ -472,6 +472,7 @@ class PaymentService(
         self.model_type = models.PaymentModel
         self.payment_repository = repositories.PaymentRepository()
         self.payment_item_repository = repositories.PaymentRepository()
+        self.order_repository = repositories.OrderRepository()
 
     async def get_payment_list(
         self,
