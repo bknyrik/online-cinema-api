@@ -184,12 +184,10 @@ async def cancel_order(
     response_model=schemas.PurchasedMovieListResponseSchema
 )
 async def get_purchased_movie_list(
-    db: database.AsyncSessionDep,
     order_service: services.OrderServiceDep,
     current_user: authentication.CurrentUserDep
 ) -> dict:
     return await order_service.get_purchased_movie_list(
-        db=db,
         current_user=current_user
     )
 
