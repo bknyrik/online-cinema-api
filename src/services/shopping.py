@@ -756,6 +756,7 @@ class PaymentService(
                 )
 
             await db.commit()
+            await db.refresh(payment, ("payment_items",))
             return payment
         except SQLAlchemyError:
             await db.rollback()
