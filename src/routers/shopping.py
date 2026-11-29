@@ -179,6 +179,21 @@ async def cancel_order(
     )
 
 
+@router.get(
+    "/purchased-movies/",
+    response_model=schemas.PurchasedMovieListResponseSchema
+)
+async def get_purchased_movie_list(
+    db: database.AsyncSessionDep,
+    order_service: services.OrderServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> dict:
+    return await order_service.get_purchased_movie_list(
+        db=db,
+        current_user=current_user
+    )
+
+
 @router.get("/payments/", response_model=schemas.PaymentListResponseSchema)
 async def get_payment_list(
     db: database.AsyncSessionDep,
