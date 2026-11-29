@@ -12,6 +12,16 @@ class StripeService:
             params=params
         )
 
+    async def retrieve_checkout_session(
+        self,
+        session: str,
+        params: dict
+    ) -> Session:
+        return await self.client.v1.checkout.sessions.retrieve(
+            session=session,
+            params=params
+        )
+
     async def create_product(self, params: dict) -> stripe.Product:
         return await self.client.v1.products.create_async(
             params=params
