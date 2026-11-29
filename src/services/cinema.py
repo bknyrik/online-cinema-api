@@ -305,20 +305,17 @@ class MovieService(
                 ]
             )
 
-            if any(
-                order_item.order.status == "paid"
-                for order_item in movie.order_items
-            ):
-                raise HTTPException(
-                    status_code=status.HTTP_409_CONFLICT,
-                    detail="Can't delete movie, because it's purchased"
-                )
-
             self.validate_item_by_id_not_found(
                 item=movie,
                 id_=movie_id,
                 item_type="Movie"
             )
+
+            if movie.is_purchased:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Can't delete movie, because it's purchased"
+                )
 
             if movie.cart_items:
                 await self.notification_repository.acreate(
