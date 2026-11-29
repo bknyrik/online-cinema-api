@@ -499,6 +499,41 @@ class OrderService(
                 detail="An error occurred while canceling the order"
             )
 
+    async def get_purchased_movie_list(
+        self,
+        db: AsyncSession,
+        current_user: UserModel
+    ) -> dict:
+        try:
+            orders = await self.order_repository.aget_all(
+                db=db,
+                expressions=[
+                    self.model_type.user_id == current_user.id,
+                    self.model_type.status == "paid"
+                ]
+            )
+            order_items = await self.order_item_repository.aget_all(
+                db=db,
+                expressions=[
+                    models.OrderItemModel.order_id.in_(
+                        tuple(order.id for order in orders)
+                    )
+                ],
+                load_relationships=[
+                    joinedload(models.OrderItemModel.movie)
+                    .joinedload(MovieModel.genres)
+                ]
+            )
+
+            return {
+                "movies": [order_item.movie for order_item in order_items]
+            }
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting purchased movie list"
+            )
+
 
 class PaymentService(
     mixins.PaginationLimitOffsetMixin,
