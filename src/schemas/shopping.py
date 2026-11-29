@@ -151,7 +151,7 @@ class CurrentUserPaymentDetailResponseSchema(PaymentDetailResponseSchema):
 
 
 class PaymentListResponseSchema(BaseModel):
-    payments: list[PaymentDetailResponseSchema]
+    payments: list[PaymentListItemSchema]
     total_payments: int
     total_pages: int
     prev: str | None
