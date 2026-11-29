@@ -11,6 +11,7 @@ from src.database.models.accounts import UserModel
 from src.database.models.cinema import MovieModel
 from src.repositories import shopping as repositories
 from src.repositories.cinema import MovieRepository
+from src.repositories.notifications import NotificationRepository
 from src.services import mixins, payment
 
 
@@ -141,6 +142,7 @@ class CartItemService(mixins.ModelItemsMixin):
         self.model_type = models.CartItemModel
         self.cart_item_repository = repositories.CartItemRepository()
         self.movie_repository = MovieRepository()
+        self.notification_repository = NotificationRepository()
 
     async def create_cart_item(
         self,
