@@ -641,6 +641,12 @@ class PaymentService(
                 item_type="Order"
             )
 
+            self.belongs_to_user_or_is_admin_or_moderator(
+                child_object=order,
+                child_object_type="Order",
+                current_user=current_user
+            )
+
             line_items = [
                 {
                     "price_data": {
