@@ -23,6 +23,16 @@ class StripeService:
             params=params
         )
 
+    async def retrieve_payment_intent(
+        self,
+        intent: str,
+        params: dict | None = None
+    ) -> stripe.PaymentIntent:
+        return await self.client.v1.payment_intents.retrieve(
+            intent=intent,
+            params=params
+        )
+
     async def parse_event_notification(
         self,
         raw: str | bytes | bytearray,
