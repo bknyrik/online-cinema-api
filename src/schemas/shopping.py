@@ -161,7 +161,7 @@ class PaymentListResponseSchema(BaseModel):
 
 
 class CurrentUserPaymentListResponseSchema(PaymentListResponseSchema):
-    payments: list[CurrentUserPaymentDetailResponseSchema]
+    payments: list[CurrentUserPaymentListItemSchema]
 
 
 class PaymentListQueryParams(PaginationParams):
