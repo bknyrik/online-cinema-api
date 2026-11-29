@@ -695,7 +695,7 @@ class PaymentService(
                             "name": order_item.movie.name,
                             "description": order_item.movie.description
                         },
-                        "unit_amount_decimal": order.total_amount,
+                        "unit_amount_decimal": order_item.price_at_order,
                     },
                     "quantity": 1
                 }
