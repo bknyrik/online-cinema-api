@@ -140,6 +140,7 @@ class CartItemService(mixins.ModelItemsMixin):
     def __init__(self) -> None:
         self.model_type = models.CartItemModel
         self.cart_item_repository = repositories.CartItemRepository()
+        self.movie_repository = MovieRepository()
 
     async def create_cart_item(
         self,
