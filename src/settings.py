@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     LINK_ACCOUNT_ACTIVATION = f"{ROOT_URL}/api/accounts/users/activate/"
     LINK_RESET_PASSWORD = f"{ROOT_URL}/api/accounts/users/reset_password/"
     STRIPE_API_KEY = os.getenv("STRIPE_API_KEY")
+    STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
 
     class Config:
         env_file = ".env"
