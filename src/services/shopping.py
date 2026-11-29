@@ -698,7 +698,6 @@ class PaymentService(
                     }
                 )
 
-            order.status = "PAID"
             await db.commit()
             return payment
         except SQLAlchemyError:
