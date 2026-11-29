@@ -81,7 +81,7 @@ class PaymentRepository(AsyncBaseRepository[models.PaymentModel]):
     def __init__(self) -> None:
         super().__init__(models.PaymentModel)
 
-    async def aget_all_with_payment_items_count(
+    async def aget_all_with_items_count(
         self,
         db: AsyncSession,
         expressions: list,
