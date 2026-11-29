@@ -466,7 +466,8 @@ class OrderService(
 class PaymentService(
     mixins.PaginationLimitOffsetMixin,
     mixins.ModelItemsMixin,
-    mixins.FilterItemsMixin
+    mixins.FilterItemsMixin,
+    mixins.UserPermissionsMixin
 ):
 
     def __init__(self) -> None:
