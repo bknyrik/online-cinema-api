@@ -497,7 +497,7 @@ class PaymentService(
                 per_page=pagination_data["per_page"]
             )
 
-            payments = await self.payment_repository.aget_all(
+            payments = await self.payment_repository.aget_all_with_items_count(
                 db=db,
                 expressions=expressions,
                 limit=limit,
