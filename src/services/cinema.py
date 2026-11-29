@@ -7,6 +7,7 @@ from sqlalchemy.orm import joinedload
 
 from src.database.models import cinema as models
 from src.database.models.accounts import UserModel
+from src.database.models.shopping import OrderItemModel
 from src.repositories import cinema as repositories
 from src.repositories.notifications import NotificationRepository
 from src.services import mixins
@@ -297,8 +298,21 @@ class MovieService(
         try:
             movie = await self.movie_repository.aget_by_id(
                 db=db,
-                id_=movie_id
+                id_=movie_id,
+                load_relationships=[
+                    joinedload(self.model_type.order_items)
+                    .joinedload(OrderItemModel.order)
+                ]
             )
+
+            if any(
+                order_item.order.status == "paid"
+                for order_item in movie.order_items
+            ):
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail="Can't delete movie, because it's purchased"
+                )
 
             self.validate_item_by_id_not_found(
                 item=movie,
