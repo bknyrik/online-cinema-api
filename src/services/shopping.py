@@ -149,6 +149,21 @@ class CartItemService(mixins.ModelItemsMixin):
         current_user: UserModel
     ) -> models.CartItemModel:
         try:
+            movie = await self.movie_repository.aget_by_id(
+                db=db,
+                id_=data["movie_id"],
+                load_relationships=[
+                    joinedload(MovieModel.order_items)
+                    .joinedload(models.OrderItemModel.order)
+                ]
+            )
+
+            self.validate_item_by_id_not_found(
+                id_=data["movie_id"],
+                item=movie,
+                item_type="Movie"
+            )
+
             cart_item = await self.cart_item_repository.aget_by(
                 db=db,
                 expressions=[
