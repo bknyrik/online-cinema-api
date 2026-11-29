@@ -142,6 +142,10 @@ class PaymentListItemSchema(PaymentDetailResponseSchema):
     payment_items: int
 
 
+class CurrentUserPaymentListItemSchema(PaymentListItemSchema):
+    user_id: int = Field(exclude=True)
+
+
 class CurrentUserPaymentDetailResponseSchema(PaymentDetailResponseSchema):
     user_id: int = Field(exclude=True)
 
