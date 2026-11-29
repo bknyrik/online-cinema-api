@@ -166,7 +166,20 @@ class CartItemService(mixins.ModelItemsMixin):
                 item_type="Movie"
             )
 
-            if movie.is_purchased:
+            if any(
+                oi.order.status == "paid" for oi in movie.order_items
+                if oi.order.user_id == current_user.id
+            ):
+                await self.notification_repository.acreate(
+                    db=db,
+                    data={
+                        "user_id": current_user.id,
+                        "text": (
+                            f"Buying movie {movie.name} twice is not allowed"
+                        )
+                    }
+                )
+                await db.commit()
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="Can't add movie to cart because it's purchased"
