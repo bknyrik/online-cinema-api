@@ -164,6 +164,12 @@ class CartItemService(mixins.ModelItemsMixin):
                 item_type="Movie"
             )
 
+            if movie.is_purchased:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Can't add movie to cart because it's purchased"
+                )
+
             cart_item = await self.cart_item_repository.aget_by(
                 db=db,
                 expressions=[
