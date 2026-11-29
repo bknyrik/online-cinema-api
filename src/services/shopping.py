@@ -601,7 +601,10 @@ class PaymentService(
         try:
             payment = await self.payment_repository.aget_by_id(
                 db=db,
-                id_=payment_id
+                id_=payment_id,
+                load_relationships=[
+                    joinedload(self.model_type.payment_items)
+                ]
             )
 
             self.validate_item_by_id_not_found(
