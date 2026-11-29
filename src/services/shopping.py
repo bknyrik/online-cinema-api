@@ -661,10 +661,14 @@ class PaymentService(
                 }
                 for order_item in order.order_items
             ]
+            success_url = (
+                f"{settings.ROOT_URL}/success"
+                + "/?session_id={{CHECKOUT_SESSION_ID}}"
+            )
 
             checkout_session = await stripe_service.create_checkout_session(
                 params={
-                    "success_url": f"{settings.ROOT_URL}/",
+                    "success_url": success_url,
                     "line_items": line_items,
                     "mode": "payment",
                     "customer_email": order.user.email
