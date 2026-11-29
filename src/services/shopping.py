@@ -723,7 +723,7 @@ class PaymentService(
             ]
             success_url = (
                 f"{settings.ROOT_URL}/success"
-                + "/?session_id={{CHECKOUT_SESSION_ID}}"
+                + "/?session_id={CHECKOUT_SESSION_ID}"
             )
 
             checkout_session = await stripe_service.create_checkout_session(
