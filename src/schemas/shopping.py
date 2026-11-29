@@ -176,3 +176,9 @@ PaymentListQuery = Annotated[PaymentListQueryParams, Query()]
 
 class PaymentCreateRequestSchema(BaseModel):
     order_id: int
+
+
+class PurchasedMovieListResponseSchema(BaseModel):
+    movies: list[ShoppingMovieDetailSchema]
+
+    model_config = ConfigDict(from_attributes=True)
