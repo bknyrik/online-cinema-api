@@ -628,6 +628,7 @@ class PaymentService(
                 db=db,
                 id_=data["order_id"],
                 load_relationships=[
+                    joinedload(models.OrderModel.user),
                     joinedload(models.OrderModel.order_items)
                     .joinedload(models.OrderItemModel.movie)
                 ]
@@ -653,13 +654,16 @@ class PaymentService(
                 }
                 for order_item in order.order_items
             ]
+
             checkout_session = await stripe_service.create_checkout_session(
                 params={
                     "success_url": f"{settings.ROOT_URL}/",
                     "line_items": line_items,
-                    "mode": "payment"
+                    "mode": "payment",
+                    "customer_email": order.user.email
                 }
             )
+
             payment = await self.payment_repository.acreate(
                 db=db,
                 data={
