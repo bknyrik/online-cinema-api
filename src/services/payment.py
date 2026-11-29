@@ -1,4 +1,5 @@
 import stripe
+from stripe.v2.core import EventNotification
 from stripe.checkout import Session
 
 
@@ -20,6 +21,18 @@ class StripeService:
         return await self.client.v1.checkout.sessions.retrieve(
             session=session,
             params=params
+        )
+
+    async def parse_event_notification(
+        self,
+        raw: str | bytes | bytearray,
+        sig_header: str,
+        secret: str
+    ) -> EventNotification:
+        return self.client.parse_event_notification(
+            raw=raw,
+            sig_header=sig_header,
+            secret=secret
         )
 
     async def create_product(self, params: dict) -> stripe.Product:
