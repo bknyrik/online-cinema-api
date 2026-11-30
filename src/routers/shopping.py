@@ -270,3 +270,8 @@ async def create_payment(
         current_user=current_user,
         stripe_service=stripe_service
     )
+
+
+@router.get("/payment-success/")
+async def payment_success() -> dict:
+    return {"detail": "Payment successful!"}
