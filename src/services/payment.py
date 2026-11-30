@@ -18,8 +18,8 @@ class StripeService:
         session: str,
         params: dict | None = None
     ) -> Session:
-        return await self.client.v1.checkout.sessions.retrieve(
-            session=session,
+        return await self.client.v1.checkout.sessions.retrieve_async(
+            session,
             params=params
         )
 
