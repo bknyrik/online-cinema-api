@@ -6,7 +6,7 @@ from datetime import datetime
 from fastapi import Query
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
-from src.database.models.shopping import OrderStatusEnum
+from src.database.models.shopping import OrderStatusEnum, PaymentStatusEnum
 from src.schemas.cinema import GenreDetailResponseSchema
 from src.schemas.pagination import PaginationParams
 
@@ -117,3 +117,68 @@ class OrderListQueryParams(PaginationParams):
 
 
 OrderListQuery = Annotated[OrderListQueryParams, Query()]
+
+
+class PaymentItemDetailSchema(BaseModel):
+    id: int
+    order_item_id: int
+    price_at_payment: Decimal
+
+
+class PaymentDetailResponseSchema(BaseModel):
+    id: int
+    user_id: int
+    order_id: int
+    created_at: datetime
+    status: PaymentStatusEnum
+    amount: Decimal
+    external_payment_id: str | None
+    payment_items: list[PaymentItemDetailSchema]
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PaymentListItemSchema(PaymentDetailResponseSchema):
+    payment_items: int
+
+
+class CurrentUserPaymentListItemSchema(PaymentListItemSchema):
+    user_id: int = Field(exclude=True)
+
+
+class CurrentUserPaymentDetailResponseSchema(PaymentDetailResponseSchema):
+    user_id: int = Field(exclude=True)
+
+
+class PaymentListResponseSchema(BaseModel):
+    payments: list[PaymentListItemSchema]
+    total_payments: int
+    total_pages: int
+    prev: str | None
+    next: str | None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class CurrentUserPaymentListResponseSchema(PaymentListResponseSchema):
+    payments: list[CurrentUserPaymentListItemSchema]
+
+
+class PaymentListQueryParams(PaginationParams):
+    filter_by_user_id: int | None = Field(default=None)
+    filter_by_min_created_at: datetime | None = Field(default=None)
+    filter_by_max_created_at: datetime | None = Field(default=None)
+    filter_by_status: PaymentStatusEnum | None = Field(default=None)
+
+
+PaymentListQuery = Annotated[PaymentListQueryParams, Query()]
+
+
+class PaymentCreateRequestSchema(BaseModel):
+    order_id: int
+
+
+class PurchasedMovieListResponseSchema(BaseModel):
+    movies: list[ShoppingMovieDetailSchema]
+
+    model_config = ConfigDict(from_attributes=True)
