@@ -38,6 +38,7 @@ class StripeWebhookService:
             id_=int(checkout_session.metadata["order_id"])
         )
 
+        payment.external_payment_id = payment_intent.id
         order.status = "PAID"
         await db.commit()
 
