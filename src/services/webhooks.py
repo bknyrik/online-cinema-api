@@ -23,6 +23,10 @@ class StripeWebhookService:
         checkout_session = await stripe_service.retrieve_checkout_session(
             event.data.object.id
         )
+        payment_intent = await stripe_service.retrieve_payment_intent(
+            checkout_session.payment_intent
+        )
+
         payment = await self.payment_repository.aget_by(
             db=db,
             expressions=[
@@ -33,6 +37,7 @@ class StripeWebhookService:
             db=db,
             id_=int(checkout_session.metadata["order_id"])
         )
+
         order.status = "PAID"
         await db.commit()
 
