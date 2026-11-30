@@ -731,7 +731,10 @@ class PaymentService(
                     "success_url": success_url,
                     "line_items": line_items,
                     "mode": "payment",
-                    "customer_email": order.user.email
+                    "customer_email": order.user.email,
+                    "metadata": {
+                        "order_id": order.id
+                    }
                 }
             )
 
