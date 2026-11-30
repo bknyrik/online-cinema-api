@@ -722,8 +722,8 @@ class PaymentService(
                 for order_item in order.order_items
             ]
             success_url = (
-                f"{settings.ROOT_URL}/success"
-                + "/?session_id={CHECKOUT_SESSION_ID}"
+                f"{settings.LINK_PAYMENT_SUCCESS}"
+                + "?session_id={CHECKOUT_SESSION_ID}"
             )
 
             checkout_session = await stripe_service.create_checkout_session(
