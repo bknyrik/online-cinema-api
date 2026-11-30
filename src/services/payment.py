@@ -33,18 +33,6 @@ class StripeService:
             params=params
         )
 
-    async def parse_event_notification(
-        self,
-        raw: str | bytes | bytearray,
-        sig_header: str,
-        secret: str
-    ) -> EventNotification:
-        return self.client.parse_event_notification(
-            raw=raw,
-            sig_header=sig_header,
-            secret=secret
-        )
-
     def construct_event(
         self,
         payload: str | bytes | bytearray,
