@@ -14,7 +14,8 @@ from src.services import (
     cinema,
     rating,
     notifications,
-    shopping
+    shopping,
+    webhooks
 )
 
 
@@ -123,4 +124,8 @@ PaymentServiceDep = Annotated[
 StripeServiceDep = Annotated[
     payment.StripeService,
     Depends(get_stripe_service)
+]
+StripeWebhookServiceDep = Annotated[
+    webhooks.StripeWebhookService,
+    Depends()
 ]
