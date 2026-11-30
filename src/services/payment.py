@@ -41,18 +41,6 @@ class StripeService:
     ) -> stripe.Event:
         return self.client.construct_event(payload, sig_header, secret)
 
-    async def update_product(self, id_: int, params: dict) -> stripe.Product:
-        return await self.client.v1.products.update_async(
-            id=id_,
-            params=params
-        )
-
-    async def update_price(self, price: str, params: dict) -> stripe.Price:
-        return await self.client.v1.prices.update_async(
-            price=price,
-            params=params
-        )
-
     async def delete_product(self, id_: int, params: dict) -> stripe.Product:
         return await self.client.v1.products.delete_async(
             id=id_,
