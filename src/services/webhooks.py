@@ -14,6 +14,28 @@ class StripeWebhookService:
         self.order_repository = repositories.OrderRepository()
         self.payment_repository = repositories.PaymentRepository()
 
+    async def handle_checkout_session_completed(
+        self,
+        db: AsyncSession,
+        stripe_service: StripeService,
+        event: stripe.Event,
+    ) -> None:
+        checkout_session = await stripe_service.retrieve_checkout_session(
+            event.data.object.id
+        )
+        payment = await self.payment_repository.aget_by(
+            db=db,
+            expressions=[
+                models.PaymentModel.external_payment_id == checkout_session.id
+            ]
+        )
+        order = await self.order_repository.aget_by_id(
+            db=db,
+            id_=payment.order_id
+        )
+        order.status = "PAID"
+        await db.commit()
+
     async def handle_events(
         self,
         db: AsyncSession,
