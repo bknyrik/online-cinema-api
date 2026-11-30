@@ -16,7 +16,7 @@ class StripeService:
     async def retrieve_checkout_session(
         self,
         session: str,
-        params: dict
+        params: dict | None = None
     ) -> Session:
         return await self.client.v1.checkout.sessions.retrieve(
             session=session,
