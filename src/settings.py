@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     ROOT_URL = os.getenv("ROOT_URL")
     LINK_ACCOUNT_ACTIVATION = f"{ROOT_URL}/api/accounts/users/activate/"
     LINK_RESET_PASSWORD = f"{ROOT_URL}/api/accounts/users/reset_password/"
+    LINK_PAYMENT_SUCCESS = f"{ROOT_URL}/api/shopping/payment-success/"
     STRIPE_API_KEY = os.getenv("STRIPE_API_KEY")
     STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
 
