@@ -54,21 +54,11 @@ class StripeWebhookService:
             )
 
             if event.type == "checkout.session.completed":
-                checkout_session = await stripe_service.retrieve_checkout_session(
-                    event.data.object.id
-                )
-                payment = await self.payment_repository.aget_by(
+                await self.handle_checkout_session_completed(
                     db=db,
-                    expressions=[
-                        models.PaymentModel.external_payment_id == checkout_session.id
-                    ]
+                    event=event,
+                    stripe_service=stripe_service
                 )
-                order = await self.order_repository.aget_by_id(
-                    db=db,
-                    id_=payment.order_id
-                )
-                order.status = "PAID"
-                await db.commit()
 
         except stripe.SignatureVerificationError as err:
             print(err)
