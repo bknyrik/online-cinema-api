@@ -60,5 +60,7 @@ class StripeWebhookService:
                     stripe_service=stripe_service
                 )
 
+            return {"success": True}
         except stripe.SignatureVerificationError as err:
             print(err)
+            return {"success": False}
