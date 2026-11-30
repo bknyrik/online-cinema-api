@@ -45,6 +45,14 @@ class StripeService:
             secret=secret
         )
 
+    def construct_event(
+        self,
+        payload: str | bytes | bytearray,
+        sig_header: str,
+        secret: str
+    ) -> stripe.Event:
+        return self.client.construct_event(payload, sig_header, secret)
+
     async def create_product(self, params: dict) -> stripe.Product:
         return await self.client.v1.products.create_async(
             params=params
