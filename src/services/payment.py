@@ -1,5 +1,4 @@
 import stripe
-from stripe.v2.core import EventNotification
 from stripe.checkout import Session
 
 
