@@ -31,7 +31,7 @@ class StripeWebhookService:
         )
         order = await self.order_repository.aget_by_id(
             db=db,
-            id_=payment.order_id
+            id_=int(checkout_session.metadata["order_id"])
         )
         order.status = "PAID"
         await db.commit()
