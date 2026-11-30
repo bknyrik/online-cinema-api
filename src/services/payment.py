@@ -40,9 +40,3 @@ class StripeService:
         secret: str
     ) -> stripe.Event:
         return self.client.construct_event(payload, sig_header, secret)
-
-    async def delete_product(self, id_: int, params: dict) -> stripe.Product:
-        return await self.client.v1.products.delete_async(
-            id=id_,
-            params=params
-        )
