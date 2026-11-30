@@ -28,7 +28,7 @@ class StripeService:
         params: dict | None = None
     ) -> stripe.PaymentIntent:
         return await self.client.v1.payment_intents.retrieve_async(
-            intent=intent,
+            intent,
             params=params
         )
 
