@@ -141,6 +141,7 @@ class OrderItemModel(Base):
 
 
 class PaymentStatusEnum(StrEnum):
+    PENDING = auto()
     SUCCESSFUL = auto()
     CANCELED = auto()
     REFUNDED = auto()
