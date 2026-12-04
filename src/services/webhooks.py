@@ -40,6 +40,7 @@ class StripeWebhookService:
 
         payment.external_payment_id = payment_intent.id
         order.status = "PAID"
+        payment.status = "SUCCESSFUL"
         await db.commit()
 
     async def handle_events(
