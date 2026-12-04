@@ -178,6 +178,10 @@ class PaymentCreateRequestSchema(BaseModel):
     order_id: int
 
 
+class PaymentCreateResponseSchema(BaseModel):
+    payment_url: str
+
+
 class PurchasedMovieListResponseSchema(BaseModel):
     movies: list[ShoppingMovieDetailSchema]
 
