@@ -683,7 +683,7 @@ class PaymentService(
         data: dict,
         stripe_service: payment.StripeService,
         current_user: UserModel
-    ) -> models.PaymentModel:
+    ) -> dict:
         try:
             order = await self.order_repository.aget_by_id(
                 db=db,
@@ -760,7 +760,8 @@ class PaymentService(
 
             await db.commit()
             await db.refresh(payment, ("payment_items",))
-            return payment
+
+            return {"payment_url": checkout_session.url}
         except SQLAlchemyError:
             await db.rollback()
             raise HTTPException(
