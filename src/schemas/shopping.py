@@ -4,7 +4,12 @@ from decimal import Decimal
 from datetime import datetime
 
 from fastapi import Query
-from pydantic import BaseModel, ConfigDict, Field, field_serializer
+from pydantic import (
+    BaseModel,
+    ConfigDict, Field,
+    field_serializer,
+    HttpUrl
+)
 
 from src.database.models.shopping import OrderStatusEnum, PaymentStatusEnum
 from src.schemas.cinema import GenreDetailResponseSchema
@@ -179,7 +184,7 @@ class PaymentCreateRequestSchema(BaseModel):
 
 
 class PaymentCreateResponseSchema(BaseModel):
-    payment_url: str
+    payment_url: HttpUrl
 
 
 class PurchasedMovieListResponseSchema(BaseModel):
