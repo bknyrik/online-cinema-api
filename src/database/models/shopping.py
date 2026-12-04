@@ -168,7 +168,7 @@ class PaymentModel(Base):
     )
     status = sa.Column(
         sa.Enum(PaymentStatusEnum),
-        server_default=PaymentStatusEnum.SUCCESSFUL.upper(),
+        server_default=PaymentStatusEnum.PENDING.upper(),
         nullable=False
     )
     amount = sa.Column(
