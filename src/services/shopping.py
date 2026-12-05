@@ -714,6 +714,12 @@ class PaymentService(
                 current_user=current_user
             )
 
+            if order.status == "canceled":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Order by id '{order.id}' is canceled"
+                )
+
             line_items = [
                 {
                     "price_data": {
