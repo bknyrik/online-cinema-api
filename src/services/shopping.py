@@ -653,7 +653,8 @@ class PaymentService(
     async def get_payment_detail(
         self,
         db: AsyncSession,
-        payment_id: int
+        payment_id: int,
+        current_user: UserModel
     ) -> models.PaymentModel:
         try:
             payment = await self.payment_repository.aget_by_id(
@@ -668,6 +669,12 @@ class PaymentService(
                 item=payment,
                 id_=payment_id,
                 item_type="Payment"
+            )
+
+            self.belongs_to_user_or_is_admin_or_moderator(
+                current_user=current_user,
+                child_object=payment,
+                child_object_type="Payment"
             )
 
             return payment
