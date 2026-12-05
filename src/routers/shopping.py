@@ -244,7 +244,8 @@ async def clear_current_user_payment_list(
 async def get_payment_detail(
     payment_id: int,
     db: database.AsyncSessionDep,
-    payment_service: services.PaymentServiceDep
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
 ) -> models.PaymentModel:
     return await payment_service.get_payment_detail(
         db=db,
