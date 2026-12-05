@@ -720,6 +720,12 @@ class PaymentService(
                     detail=f"Order by id '{order.id}' is canceled"
                 )
 
+            elif order.status == "paid":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Order by id '{order.id}' is paid"
+                )
+
             line_items = [
                 {
                     "price_data": {
