@@ -83,15 +83,10 @@ class EmailSenderService:
         self,
         receiver_email: str,
         purchased_movie_link: str,
-        movie_data: dict
+        movies: list
     ) -> None:
-        body = self.parse_html_template(
-            template_path=Path("src/templates/email/successful_payment.html"),
-            mapping={
-                "link": purchased_movie_link,
-                **movie_data
-            }
-        )
+        template = self.jinja2_env.get_template("successful_payment.html")
+        body = template.render(movies=movies, link=purchased_movie_link)
         await self.send_email(
             sender="online.cinema.org",
             receiver=receiver_email,
