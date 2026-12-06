@@ -49,10 +49,10 @@ class EmailSenderService:
         activation_link: str,
         activation_token: str
     ) -> None:
-        template_path = Path("src/templates/emails/account_activation.html")
-        body = self.parse_html_template(
-            template_path=template_path,
-            mapping={"link": activation_link, "token": activation_token}
+        template = self.jinja2_env.get_template("account_activation.html")
+        body = template.render(
+            link=activation_link,
+            token=activation_token
         )
         await self.send_email(
             sender="online.cinema.org",
