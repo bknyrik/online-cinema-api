@@ -1,4 +1,5 @@
 import smtplib
+from collections.abc import mappingproxy
 from email.message import EmailMessage
 from pathlib import Path
 from string import Template
@@ -74,4 +75,24 @@ class EmailSenderService:
             receiver=receiver_email,
             subject="Reset password",
             body=body
+        )
+
+    async def send_successful_payment_email(
+        self,
+        receiver_email: str,
+        link_payment_success: str,
+        movie_data: dict
+    ) -> None:
+        body = self.parse_html_template(
+            template_path=Path("src/templates/email/successful_payment.html"),
+            mapping={
+                "link": link_payment_success,
+                **movie_data
+            }
+        )
+        await self.send_email(
+            sender="online.cinema.org",
+            receiver=receiver_email,
+            subject="Payment is successful",
+            body=body,
         )
