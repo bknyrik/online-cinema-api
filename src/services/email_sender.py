@@ -80,13 +80,13 @@ class EmailSenderService:
     async def send_successful_payment_email(
         self,
         receiver_email: str,
-        link_payment_success: str,
+        purchased_movie_link: str,
         movie_data: dict
     ) -> None:
         body = self.parse_html_template(
             template_path=Path("src/templates/email/successful_payment.html"),
             mapping={
-                "link": link_payment_success,
+                "link": purchased_movie_link,
                 **movie_data
             }
         )
