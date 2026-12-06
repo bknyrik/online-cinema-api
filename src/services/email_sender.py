@@ -67,16 +67,13 @@ class EmailSenderService:
         reset_password_link: str,
         reset_password_token: str
     ) -> None:
-        template_path = Path("src/templates/emails/reset_password.html")
-        body = self.parse_html_template(
-            template_path=template_path,
-            mapping={
-                "link": reset_password_link,
-                "token": reset_password_token
-            }
+        template = self.jinja2_env.get_template("reset_password.html")
+        body = template.render(
+            link=reset_password_link,
+            token=reset_password_token
         )
         await self.send_email(
-            sender="online.cinema.orm",
+            sender="online.cinema.org",
             receiver=receiver_email,
             subject="Reset password",
             body=body
