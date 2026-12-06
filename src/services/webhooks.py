@@ -1,5 +1,5 @@
 import stripe
-from fastapi import Request
+from fastapi import Request, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.settings import settings
@@ -48,6 +48,7 @@ class StripeWebhookService:
         self,
         db: AsyncSession,
         request: Request,
+        background_tasks: BackgroundTasks,
         stripe_service: StripeService,
         email_sender_service: EmailSenderService
     ) -> dict:
