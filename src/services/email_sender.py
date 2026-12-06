@@ -1,5 +1,3 @@
-import smtplib
-from collections.abc import mappingproxy
 from email.message import EmailMessage
 from pathlib import Path
 from string import Template
