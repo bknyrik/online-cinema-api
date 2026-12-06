@@ -11,7 +11,8 @@ async def stripe_webhook(
     request: Request,
     db: database.AsyncSessionDep,
     stripe_service: services.StripeServiceDep,
-    webhook_service: services.StripeWebhookServiceDep
+    webhook_service: services.StripeWebhookServiceDep,
+    email_sender_service: services.EmailSenderServiceDep
 ) -> dict:
     return await webhook_service.handle_events(
         db=db,
