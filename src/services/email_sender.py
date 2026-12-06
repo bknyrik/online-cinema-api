@@ -2,7 +2,7 @@ from email.message import EmailMessage
 from pathlib import Path
 from string import Template
 
-from jinja2 import Environment, PackageLoader
+from jinja2 import Environment, FileSystemLoader
 import aiosmtplib
 
 
@@ -16,7 +16,7 @@ class EmailSenderService:
     ) -> None:
         self.host = host
         self.port = port
-        self.jinja2_env = Environment(loader=PackageLoader(template_dir))
+        self.jinja2_env = Environment(loader=FileSystemLoader(template_dir))
 
     async def send_email(
         self,
