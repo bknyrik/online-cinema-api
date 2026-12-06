@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, BackgroundTasks
 
 from src.dependencies import database, services
 
@@ -9,6 +9,7 @@ router = APIRouter()
 @router.post("/stripe-webhook/")
 async def stripe_webhook(
     request: Request,
+    background_tasks: BackgroundTasks,
     db: database.AsyncSessionDep,
     stripe_service: services.StripeServiceDep,
     webhook_service: services.StripeWebhookServiceDep,
