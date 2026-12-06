@@ -8,6 +8,8 @@ load_dotenv()
 
 
 class Settings(BaseSettings):
+    BASE_DIR = os.path.abspath(__file__)
+    EMAIL_TEMPLATES_DIR = os.path.join(BASE_DIR, "templates", "emails")
     DB_NAME = os.getenv("DB_NAME")
     DB_USER = os.getenv("DB_USER")
     DB_PASSWORD = os.getenv("DB_PASSWORD")
