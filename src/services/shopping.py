@@ -245,11 +245,11 @@ class CartItemService(
                 item_type="Cart item"
             )
 
-            if cart_item.cart_id != current_user.cart.id:
-                raise HTTPException(
-                    detail="User cannot delete cart item of another cart",
-                    status_code=status.HTTP_403_FORBIDDEN
-                )
+            self.belongs_to_user_or_is_admin_or_moderator(
+                current_user=current_user,
+                child_object=cart_item,
+                child_object_type="Cart item"
+            )
 
             await self.cart_item_repository.adelete(db, cart_item)
             await db.commit()
