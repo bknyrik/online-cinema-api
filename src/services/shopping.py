@@ -136,7 +136,10 @@ class CartService(
             )
 
 
-class CartItemService(mixins.ModelItemsMixin):
+class CartItemService(
+    mixins.ModelItemsMixin,
+    mixins.UserPermissionsMixin
+):
 
     def __init__(self) -> None:
         self.model_type = models.CartItemModel
