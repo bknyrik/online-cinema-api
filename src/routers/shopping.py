@@ -249,7 +249,8 @@ async def get_payment_detail(
 ) -> models.PaymentModel:
     return await payment_service.get_payment_detail(
         db=db,
-        payment_id=payment_id
+        payment_id=payment_id,
+        current_user=current_user
     )
 
 
