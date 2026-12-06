@@ -1,6 +1,4 @@
 from email.message import EmailMessage
-from pathlib import Path
-from string import Template
 
 from jinja2 import Environment, FileSystemLoader
 import aiosmtplib
@@ -38,10 +36,6 @@ class EmailSenderService:
 
             message.set_content(body, "html")
             await smtp_server.send_message(message)
-
-    @staticmethod
-    def parse_html_template(template_path: Path, mapping: dict) -> str:
-        return Template(template_path.read_text()).substitute(mapping)
 
     async def send_activation_email(
         self,
