@@ -6,6 +6,7 @@ from src.settings import settings
 from src.repositories import shopping as repositories
 from src.database.models import shopping as models
 from src.services.payment import StripeService
+from src.services.email_sender import EmailSenderService
 
 
 class StripeWebhookService:
@@ -47,7 +48,8 @@ class StripeWebhookService:
         self,
         db: AsyncSession,
         request: Request,
-        stripe_service: StripeService
+        stripe_service: StripeService,
+        email_sender_service: EmailSenderService
     ) -> dict:
         endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
         payload = await request.body()
