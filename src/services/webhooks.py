@@ -1,6 +1,7 @@
 import stripe
 from fastapi import Request, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.settings import settings
 from src.repositories import shopping as repositories
@@ -20,6 +21,8 @@ class StripeWebhookService:
         db: AsyncSession,
         stripe_service: StripeService,
         event: stripe.Event,
+        email_sender_service: EmailSenderService,
+        background_tasks: BackgroundTasks,
     ) -> None:
         checkout_session = await stripe_service.retrieve_checkout_session(
             event.data.object.id
@@ -36,7 +39,20 @@ class StripeWebhookService:
         )
         order = await self.order_repository.aget_by_id(
             db=db,
-            id_=int(checkout_session.metadata["order_id"])
+            id_=int(checkout_session.metadata["order_id"]),
+            load_relationships=[
+                joinedload(models.OrderModel.user),
+                joinedload(models.OrderModel.order_items)
+                .joinedload(models.OrderItemModel.movie)
+            ]
+        )
+        movies = [order_item.movie for order_item in order.order_items]
+
+        background_tasks.add_task(
+            email_sender_service.send_successful_payment_email,
+            order.user.email,
+            settings.LINK_PURCHASED_MOVIE_LIST,
+            movies
         )
 
         payment.external_payment_id = payment_intent.id
@@ -67,7 +83,9 @@ class StripeWebhookService:
                 await self.handle_checkout_session_completed(
                     db=db,
                     event=event,
-                    stripe_service=stripe_service
+                    stripe_service=stripe_service,
+                    email_sender_service=email_sender_service,
+                    background_tasks=background_tasks
                 )
 
             return {"success": True}
