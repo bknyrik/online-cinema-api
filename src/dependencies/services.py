@@ -39,7 +39,8 @@ def get_jwt_auth_service() -> security.JWTAuthService:
 def get_email_sender_service() -> email_sender.EmailSenderService:
     return email_sender.EmailSenderService(
         host=settings.SMTP_HOST,
-        port=settings.SMTP_PORT
+        port=settings.SMTP_PORT,
+        template_dir=settings.EMAIL_TEMPLATES_DIR
     )
 
 
