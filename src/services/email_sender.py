@@ -3,6 +3,8 @@ from email.message import EmailMessage
 from jinja2 import Environment, FileSystemLoader
 import aiosmtplib
 
+from src.database.models import cinema as models
+
 
 class EmailSenderService:
 
@@ -77,7 +79,7 @@ class EmailSenderService:
         self,
         receiver_email: str,
         purchased_movie_link: str,
-        movies: list
+        movies: list[models.MovieModel]
     ) -> None:
         template = self.jinja2_env.get_template("successful_payment.html")
         body = template.render(movies=movies, link=purchased_movie_link)
