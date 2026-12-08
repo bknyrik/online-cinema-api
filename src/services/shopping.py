@@ -729,6 +729,12 @@ class PaymentService(
                     detail=f"Order by id '{order.id}' is paid"
                 )
 
+            order.total_amount = Decimal("0")
+
+            for order_item in order.order_items:
+                order_item.price_at_order = order_item.movie.price
+                order.total_amount += order_item.price_at_order
+
             line_items = [
                 {
                     "price_data": {
