@@ -27,38 +27,41 @@ class StripeWebhookService:
         checkout_session = await stripe_service.retrieve_checkout_session(
             event.data.object.id
         )
-        payment_intent = await stripe_service.retrieve_payment_intent(
-            checkout_session.payment_intent
-        )
 
-        payment = await self.payment_repository.aget_by(
-            db=db,
-            expressions=[
-                models.PaymentModel.external_payment_id == checkout_session.id
-            ]
-        )
-        order = await self.order_repository.aget_by_id(
-            db=db,
-            id_=int(checkout_session.metadata["order_id"]),
-            load_relationships=[
-                joinedload(models.OrderModel.user),
-                joinedload(models.OrderModel.order_items)
-                .joinedload(models.OrderItemModel.movie)
-            ]
-        )
-        movies = [order_item.movie for order_item in order.order_items]
+        if checkout_session.payment_status == "paid":
+            payment_intent = await stripe_service.retrieve_payment_intent(
+                checkout_session.payment_intent
+            )
 
-        background_tasks.add_task(
-            email_sender_service.send_successful_payment_email,
-            order.user.email,
-            settings.LINK_PURCHASED_MOVIE_LIST,
-            movies
-        )
+            payment = await self.payment_repository.aget_by(
+                db=db,
+                expressions=[
+                    models.PaymentModel.external_payment_id
+                    == checkout_session.id
+                ]
+            )
+            order = await self.order_repository.aget_by_id(
+                db=db,
+                id_=int(checkout_session.metadata["order_id"]),
+                load_relationships=[
+                    joinedload(models.OrderModel.user),
+                    joinedload(models.OrderModel.order_items)
+                    .joinedload(models.OrderItemModel.movie)
+                ]
+            )
+            movies = [order_item.movie for order_item in order.order_items]
 
-        payment.external_payment_id = payment_intent.id
-        order.status = "PAID"
-        payment.status = "SUCCESSFUL"
-        await db.commit()
+            background_tasks.add_task(
+                email_sender_service.send_successful_payment_email,
+                order.user.email,
+                settings.LINK_PURCHASED_MOVIE_LIST,
+                movies
+            )
+
+            payment.external_payment_id = payment_intent.id
+            order.status = "PAID"
+            payment.status = "SUCCESSFUL"
+            await db.commit()
 
     async def handle_events(
         self,
