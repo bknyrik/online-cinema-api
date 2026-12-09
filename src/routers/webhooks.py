@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Request, BackgroundTasks
 
-from src.dependencies import database, services
+from src.dependencies import database, services, authentication
 
 
 router = APIRouter()
@@ -13,7 +13,8 @@ async def stripe_webhook(
     db: database.AsyncSessionDep,
     stripe_service: services.StripeServiceDep,
     webhook_service: services.StripeWebhookServiceDep,
-    email_sender_service: services.EmailSenderServiceDep
+    email_sender_service: services.EmailSenderServiceDep,
+    current_user: authentication.CurrentUserDep
 ) -> dict:
     return await webhook_service.handle_events(
         db=db,
