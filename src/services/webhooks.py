@@ -1,10 +1,11 @@
 import stripe
-from fastapi import Request, BackgroundTasks
+from fastapi import Request, BackgroundTasks, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
 from src.settings import settings
 from src.repositories import shopping as repositories
+from src.repositories.notifications import NotificationRepository
 from src.database.models import shopping as models
 from src.services.payment import StripeService
 from src.services.email_sender import EmailSenderService
@@ -15,6 +16,7 @@ class StripeWebhookService:
     def __init__(self) -> None:
         self.order_repository = repositories.OrderRepository()
         self.payment_repository = repositories.PaymentRepository()
+        self.notification_repository = NotificationRepository()
 
     async def handle_checkout_session_completed(
         self,
