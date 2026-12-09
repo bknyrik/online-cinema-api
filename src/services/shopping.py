@@ -5,12 +5,14 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
+from src.settings import settings
 from src.database.models import shopping as models
 from src.database.models.accounts import UserModel
 from src.database.models.cinema import MovieModel
 from src.repositories import shopping as repositories
 from src.repositories.cinema import MovieRepository
-from src.services import mixins
+from src.repositories.notifications import NotificationRepository
+from src.services import mixins, payment
 
 
 class CartService(
@@ -134,11 +136,16 @@ class CartService(
             )
 
 
-class CartItemService(mixins.ModelItemsMixin):
+class CartItemService(
+    mixins.ModelItemsMixin,
+    mixins.UserPermissionsMixin
+):
 
     def __init__(self) -> None:
         self.model_type = models.CartItemModel
         self.cart_item_repository = repositories.CartItemRepository()
+        self.movie_repository = MovieRepository()
+        self.notification_repository = NotificationRepository()
 
     async def create_cart_item(
         self,
@@ -147,6 +154,40 @@ class CartItemService(mixins.ModelItemsMixin):
         current_user: UserModel
     ) -> models.CartItemModel:
         try:
+            movie = await self.movie_repository.aget_by_id(
+                db=db,
+                id_=data["movie_id"],
+                load_relationships=[
+                    joinedload(MovieModel.order_items)
+                    .joinedload(models.OrderItemModel.order)
+                ]
+            )
+
+            self.validate_item_by_id_not_found(
+                id_=data["movie_id"],
+                item=movie,
+                item_type="Movie"
+            )
+
+            if any(
+                oi.order.status == "paid" for oi in movie.order_items
+                if oi.order.user_id == current_user.id
+            ):
+                await self.notification_repository.acreate(
+                    db=db,
+                    data={
+                        "user_id": current_user.id,
+                        "text": (
+                            f"Buying movie {movie.name} twice is not allowed"
+                        )
+                    }
+                )
+                await db.commit()
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Can't add movie to cart because it's purchased"
+                )
+
             cart_item = await self.cart_item_repository.aget_by(
                 db=db,
                 expressions=[
@@ -204,11 +245,11 @@ class CartItemService(mixins.ModelItemsMixin):
                 item_type="Cart item"
             )
 
-            if cart_item.cart_id != current_user.cart.id:
-                raise HTTPException(
-                    detail="User cannot delete cart item of another cart",
-                    status_code=status.HTTP_403_FORBIDDEN
-                )
+            self.belongs_to_user_or_is_admin_or_moderator(
+                current_user=current_user,
+                child_object=cart_item,
+                child_object_type="Cart item"
+            )
 
             await self.cart_item_repository.adelete(db, cart_item)
             await db.commit()
@@ -459,4 +500,299 @@ class OrderService(
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="An error occurred while canceling the order"
+            )
+
+    async def get_purchased_movie_list(
+        self,
+        current_user: UserModel
+    ) -> dict:
+        try:
+            movies = []
+
+            for order in current_user.orders:
+                if order.status == "paid":
+                    movies.extend(
+                        order_item.movie for order_item in order.order_items
+                    )
+
+            return {"movies": movies}
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting purchased movie list"
+            )
+
+
+class PaymentService(
+    mixins.PaginationLimitOffsetMixin,
+    mixins.ModelItemsMixin,
+    mixins.FilterItemsMixin,
+    mixins.UserPermissionsMixin
+):
+
+    def __init__(self) -> None:
+        self.model_type = models.PaymentModel
+        self.payment_repository = repositories.PaymentRepository()
+        self.payment_item_repository = repositories.PaymentItemRepository()
+        self.order_repository = repositories.OrderRepository()
+
+    async def get_payment_list(
+        self,
+        db: AsyncSession,
+        query_params: dict
+    ) -> dict:
+        try:
+            pagination_data, filter_data = (
+                self.get_pagination_data(query_params),
+                self.get_filter_data(query_params)
+            )
+            limit, offset = self.get_limit_offset(pagination_data)
+            expressions = self.get_filter_expressions(filter_data)
+            total_payments = await self.payment_repository.acount(
+                db=db,
+                expressions=expressions
+            )
+            total_pages = self.get_total_pages(
+                total_items=total_payments,
+                per_page=pagination_data["per_page"]
+            )
+
+            payments = await self.payment_repository.aget_all_with_items_count(
+                db=db,
+                expressions=expressions,
+                limit=limit,
+                offset=offset
+            )
+
+            prev_page, next_page = self.get_prev_next_urls_pages(
+                "/api/shopping/payments/me/",
+                query_params=query_params,
+                page=pagination_data["page"],
+                total_pages=total_pages
+            )
+            return {
+                "payments": payments,
+                "total_payments": total_payments,
+                "total_pages": total_pages,
+                "prev": prev_page,
+                "next": next_page
+            }
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting payment list"
+            )
+
+    async def get_current_user_payment_list(
+        self,
+        query_params: dict,
+        db: AsyncSession,
+        current_user: UserModel
+    ) -> dict:
+        try:
+            pagination_data = self.get_pagination_data(query_params)
+            limit, offset = self.get_limit_offset(pagination_data)
+            expressions = [self.model_type.user_id == current_user.id]
+            total_payments = await self.payment_repository.acount(
+                db=db,
+                expressions=expressions
+            )
+            total_pages = self.get_total_pages(
+                total_items=total_payments,
+                per_page=pagination_data["per_page"]
+            )
+
+
+            payments = await self.payment_repository.aget_all_with_items_count(
+                db=db,
+                expressions=expressions,
+                limit=limit,
+                offset=offset
+            )
+
+            prev_page, next_page = self.get_prev_next_urls_pages(
+                "/api/shopping/payments/me/",
+                query_params=query_params,
+                page=pagination_data["page"],
+                total_pages=total_pages
+            )
+            return {
+                "payments": payments,
+                "total_payments": total_payments,
+                "total_pages": total_pages,
+                "prev": prev_page,
+                "next": next_page
+            }
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=(
+                    "An error occurred"
+                    "while getting current user payment list"
+                )
+            )
+
+    async def clear_current_user_payment_list(
+        self,
+        db: AsyncSession,
+        current_user: UserModel
+    ) -> None:
+        try:
+            await self.payment_repository.adelete_by(
+                db=db,
+                expressions=[self.model_type.user_id == current_user.id]
+            )
+            await db.commit()
+        except SQLAlchemyError:
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=(
+                    "An error occurred while "
+                    "clearing current user payment list"
+                )
+            )
+
+    async def get_payment_detail(
+        self,
+        db: AsyncSession,
+        payment_id: int,
+        current_user: UserModel
+    ) -> models.PaymentModel:
+        try:
+            payment = await self.payment_repository.aget_by_id(
+                db=db,
+                id_=payment_id,
+                load_relationships=[
+                    joinedload(self.model_type.payment_items)
+                ]
+            )
+
+            self.validate_item_by_id_not_found(
+                item=payment,
+                id_=payment_id,
+                item_type="Payment"
+            )
+
+            self.belongs_to_user_or_is_admin_or_moderator(
+                current_user=current_user,
+                child_object=payment,
+                child_object_type="Payment"
+            )
+
+            return payment
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting payment detail"
+            )
+
+    async def create_payment(
+        self,
+        db: AsyncSession,
+        data: dict,
+        stripe_service: payment.StripeService,
+        current_user: UserModel
+    ) -> dict:
+        try:
+            order = await self.order_repository.aget_by_id(
+                db=db,
+                id_=data["order_id"],
+                load_relationships=[
+                    joinedload(models.OrderModel.user),
+                    joinedload(models.OrderModel.order_items)
+                    .joinedload(models.OrderItemModel.movie)
+                ]
+            )
+
+            self.validate_item_by_id_not_found(
+                item=order,
+                id_=data["order_id"],
+                item_type="Order"
+            )
+
+            self.belongs_to_user_or_is_admin_or_moderator(
+                child_object=order,
+                child_object_type="Order",
+                current_user=current_user
+            )
+
+            if order.status == "canceled":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Order by id '{order.id}' is canceled"
+                )
+
+            elif order.status == "paid":
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Order by id '{order.id}' is paid"
+                )
+
+            order.total_amount = Decimal("0")
+
+            for order_item in order.order_items:
+                order_item.price_at_order = order_item.movie.price
+                order.total_amount += order_item.price_at_order
+
+            line_items = [
+                {
+                    "price_data": {
+                        "currency": "usd",
+                        "product_data": {
+                            "name": order_item.movie.name,
+                            "description": order_item.movie.description
+                        },
+                        "unit_amount_decimal": order_item.price_at_order,
+                    },
+                    "quantity": 1
+                }
+                for order_item in order.order_items
+            ]
+            success_url = (
+                f"{settings.LINK_PAYMENT_SUCCESS}"
+                + "?session_id={CHECKOUT_SESSION_ID}"
+            )
+
+            checkout_session = await stripe_service.create_checkout_session(
+                params={
+                    "success_url": success_url,
+                    "line_items": line_items,
+                    "mode": "payment",
+                    "customer_email": order.user.email,
+                    "metadata": {
+                        "order_id": order.id
+                    }
+                }
+            )
+
+            payment = await self.payment_repository.acreate(
+                db=db,
+                data={
+                    "user_id": order.user_id,
+                    "order_id": order.id,
+                    "external_payment_id": checkout_session.id,
+                    "amount": order.total_amount
+                }
+            )
+
+            for order_item in order.order_items:
+                await self.payment_item_repository.acreate(
+                    db=db,
+                    data={
+                        "payment_id": payment.id,
+                        "order_item_id": order_item.id,
+                        "price_at_payment": order_item.price_at_order
+                    }
+                )
+
+            await db.commit()
+            await db.refresh(payment, ("payment_items",))
+
+            return {"payment_url": checkout_session.url}
+        except SQLAlchemyError:
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while payment creation"
             )

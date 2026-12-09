@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Successful Payment</title>
+</head>
+<body>
+<h1>Payment has completed successfully!</h1>
+<ul>
+  {% for movie in movies %}
+  	<li>Name: {{ movie.name }} Price: {{ movie.price }}</li>
+  {% endfor %}
+</ul>
+<a href="{{ link }}">To purchased movie list</a>
+</body>
+</html>

@@ -8,6 +8,8 @@ load_dotenv()
 
 
 class Settings(BaseSettings):
+    BASE_DIR = os.path.dirname(__file__)
+    EMAIL_TEMPLATES_DIR = os.path.join(BASE_DIR, "templates", "emails")
     DB_NAME = os.getenv("DB_NAME")
     DB_USER = os.getenv("DB_USER")
     DB_PASSWORD = os.getenv("DB_PASSWORD")
@@ -23,12 +25,13 @@ class Settings(BaseSettings):
     AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
     AWS_REGION_NAME = os.getenv("AWS_REGION_NAME")
     AWS_BUCKET_NAME = os.getenv("AWS_BUCKET_NAME")
-    LINK_ACCOUNT_ACTIVATION = (
-        f"{os.getenv("ROOT_URL")}/api/accounts/users/activate/"
-    )
-    LINK_RESET_PASSWORD = (
-        f"{os.getenv("ROOT_URL")}/api/accounts/users/reset_password/"
-    )
+    ROOT_URL = os.getenv("ROOT_URL")
+    LINK_ACCOUNT_ACTIVATION = f"{ROOT_URL}/api/accounts/users/activate/"
+    LINK_RESET_PASSWORD = f"{ROOT_URL}/api/accounts/users/reset_password/"
+    LINK_PAYMENT_SUCCESS = f"{ROOT_URL}/api/shopping/payment-success/"
+    LINK_PURCHASED_MOVIE_LIST = f"{ROOT_URL}/api/shopping/purchased-movies/"
+    STRIPE_API_KEY = os.getenv("STRIPE_API_KEY")
+    STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
 
     class Config:
         env_file = ".env"

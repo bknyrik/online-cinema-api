@@ -169,6 +169,13 @@ class MovieModel(Base):
         UniqueConstraint("name", "year", "time", name="name_year_time_unique"),
     )
 
+    @property
+    def is_purchased(self) -> bool:
+        return any(
+            order_item.order.status == "paid"
+            for order_item in self.order_items
+        )
+
     def __eq__(self, other: "MovieModel") -> bool:
         return (
             self.name == other.name

@@ -177,3 +177,103 @@ async def cancel_order(
         order_id=order_id,
         current_user=current_user
     )
+
+
+@router.get(
+    "/purchased-movies/",
+    response_model=schemas.PurchasedMovieListResponseSchema
+)
+async def get_purchased_movie_list(
+    order_service: services.OrderServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> dict:
+    return await order_service.get_purchased_movie_list(
+        current_user=current_user
+    )
+
+
+@router.get("/payments/", response_model=schemas.PaymentListResponseSchema)
+async def get_payment_list(
+    db: database.AsyncSessionDep,
+    query_params: schemas.PaymentListQuery,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentModeratorOrAdminDep
+) -> dict:
+    return await payment_service.get_payment_list(
+        db=db,
+        query_params=query_params.model_dump()
+    )
+
+
+@router.get(
+    "/payments/me/",
+    response_model=schemas.CurrentUserPaymentListResponseSchema
+)
+async def get_current_user_payment_list(
+    query_params: pagination.PaginationQuery,
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> dict:
+    return await payment_service.get_current_user_payment_list(
+        query_params=query_params.model_dump(),
+        db=db,
+        current_user=current_user
+    )
+
+
+@router.post(
+    "/payments/me/clear/",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+async def clear_current_user_payment_list(
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> None:
+    return await payment_service.clear_current_user_payment_list(
+        db=db,
+        current_user=current_user
+    )
+
+
+@router.get(
+    "/payments/{payment_id}/",
+    response_model=schemas.PaymentDetailResponseSchema
+)
+async def get_payment_detail(
+    payment_id: int,
+    db: database.AsyncSessionDep,
+    payment_service: services.PaymentServiceDep,
+    current_user: authentication.CurrentUserDep
+) -> models.PaymentModel:
+    return await payment_service.get_payment_detail(
+        db=db,
+        payment_id=payment_id,
+        current_user=current_user
+    )
+
+
+@router.post(
+    "/payments/",
+    response_model=schemas.PaymentCreateResponseSchema,
+    status_code=status.HTTP_201_CREATED
+)
+async def create_payment(
+    db: database.AsyncSessionDep,
+    data: schemas.PaymentCreateRequestSchema,
+    current_user: authentication.CurrentUserDep,
+    payment_service: services.PaymentServiceDep,
+    stripe_service: services.StripeServiceDep
+) -> dict:
+    return await payment_service.create_payment(
+        db=db,
+        data=data.model_dump(),
+        current_user=current_user,
+        stripe_service=stripe_service
+    )
+
+
+@router.get("/payment-success/")
+async def payment_success() -> dict:
+    return {"detail": "Payment successful!"}
