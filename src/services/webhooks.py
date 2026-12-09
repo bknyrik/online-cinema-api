@@ -99,7 +99,6 @@ class StripeWebhookService:
         background_tasks: BackgroundTasks,
         stripe_service: StripeService,
         email_sender_service: EmailSenderService,
-        current_user: UserModel
     ) -> dict:
         endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
         payload = await request.body()
@@ -117,8 +116,9 @@ class StripeWebhookService:
                 "checkout.session.expired"
             ):
                 await self.handle_checkout_session_async_payment_failed_or_expired(
-                    current_user=current_user,
-                    db=db
+                    db=db,
+                    stripe_service=stripe_service,
+                    event=event
                 )
 
             if event.type == "checkout.session.completed":
