@@ -18,7 +18,11 @@ from src.repositories import accounts as repositories
 from src.settings import settings
 
 
-class UserService(mixins.ModelItemsMixin):
+class UserService(
+    mixins.PaginationLimitOffsetMixin,
+    mixins.FilterItemsMixin,
+    mixins.ModelItemsMixin
+):
 
     def __init__(self) -> None:
         self.model_type = models.UserModel
