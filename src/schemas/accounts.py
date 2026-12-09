@@ -22,6 +22,7 @@ from pydantic import (
 
 from src.database.models.accounts import UserGroupEnum, GenderEnum
 from src.database.validators import accounts
+from src.schemas.pagination import PaginationParams
 
 
 class UserRegistrationRequestSchema(BaseModel):
@@ -115,7 +116,7 @@ class UserListResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class UserListQueryParams(BaseModel):
+class UserListQueryParams(PaginationParams):
     filter_by_is_active: bool | None = Field(default=None)
     filter_by_group: UserGroupEnum | None = Field(default=None)
 
