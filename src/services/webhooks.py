@@ -22,7 +22,6 @@ class StripeWebhookService:
     async def handle_checkout_session_async_payment_failed_or_expired(
         self,
         db: AsyncSession,
-        current_user: UserModel,
         event: stripe.Event,
         stripe_service: StripeService
     ) -> None:
