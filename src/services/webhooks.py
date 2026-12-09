@@ -22,12 +22,25 @@ class StripeWebhookService:
     async def handle_checkout_session_async_payment_failed_or_expired(
         self,
         db: AsyncSession,
-        current_user: UserModel
+        current_user: UserModel,
+        event: stripe.Event,
+        stripe_service: StripeService
     ) -> None:
+        checkout_session = await stripe_service.retrieve_checkout_session(
+            event.data.object.id
+        )
+
+        payment = await self.payment_repository.aget_by(
+            db=db,
+            expressions=[
+                models.PaymentModel.external_payment_id == checkout_session.id
+            ]
+        )
+
         await self.notification_repository.acreate(
             db=db,
             data={
-                "user_id": current_user.id,
+                "user_id": payment.user_id,
                 "text": "Try a different payment method"
             }
         )
