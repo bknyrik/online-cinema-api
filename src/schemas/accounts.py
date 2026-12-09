@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, status, Form, UploadFile, File
 from pydantic import (
     BaseModel,
+    Field,
     ConfigDict,
     EmailStr,
     HttpUrl,
@@ -104,6 +105,11 @@ class UserListResponseSchema(BaseModel):
     next: str | None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class UserListQueryParams(BaseModel):
+    filter_by_is_active: bool | None = Field(default=None)
+    filter_by_group: UserGroupEnum | None = Field(default=None)
 
 
 class ChangeUserGroupRequestSchema(BaseModel):
