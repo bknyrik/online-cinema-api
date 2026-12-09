@@ -1,7 +1,15 @@
 import datetime
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status, Form, UploadFile, File
+from fastapi import (
+    Depends,
+    HTTPException,
+    status,
+    Form,
+    UploadFile,
+    File,
+    Query
+)
 from pydantic import (
     BaseModel,
     Field,
@@ -110,6 +118,9 @@ class UserListResponseSchema(BaseModel):
 class UserListQueryParams(BaseModel):
     filter_by_is_active: bool | None = Field(default=None)
     filter_by_group: UserGroupEnum | None = Field(default=None)
+
+
+UserListQuery = Annotated[UserListQueryParams, Query()]
 
 
 class ChangeUserGroupRequestSchema(BaseModel):
