@@ -89,6 +89,12 @@ class UserDetailResponseSchema(BaseModel):
         return group.name
 
 
+class UserListItemSchema(UserDetailResponseSchema):
+    is_active: bool
+    created_at: datetime.datetime
+    updated_at: datetime.datetime
+
+
 class ChangeUserGroupRequestSchema(BaseModel):
     group: UserGroupEnum
 
