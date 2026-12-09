@@ -100,6 +100,15 @@ class StripeWebhookService:
                 secret=endpoint_secret
             )
 
+            if event.type in (
+                "checkout.session.async_payment_failed",
+                "checkout.session.expired"
+            ):
+                await self.handle_checkout_session_async_payment_failed_or_expired(
+                    current_user=current_user,
+                    db=db
+                )
+
             if event.type == "checkout.session.completed":
                 await self.handle_checkout_session_completed(
                     db=db,
