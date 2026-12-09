@@ -21,5 +21,6 @@ async def stripe_webhook(
         request=request,
         stripe_service=stripe_service,
         email_sender_service=email_sender_service,
-        background_tasks=background_tasks
+        background_tasks=background_tasks,
+        current_user=current_user
     )

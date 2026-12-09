@@ -1,5 +1,5 @@
 import stripe
-from fastapi import Request, BackgroundTasks, HTTPException, status
+from fastapi import Request, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
 
@@ -7,6 +7,7 @@ from src.settings import settings
 from src.repositories import shopping as repositories
 from src.repositories.notifications import NotificationRepository
 from src.database.models import shopping as models
+from src.database.models.accounts import UserModel
 from src.services.payment import StripeService
 from src.services.email_sender import EmailSenderService
 
@@ -71,7 +72,8 @@ class StripeWebhookService:
         request: Request,
         background_tasks: BackgroundTasks,
         stripe_service: StripeService,
-        email_sender_service: EmailSenderService
+        email_sender_service: EmailSenderService,
+        current_user: UserModel
     ) -> dict:
         endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
         payload = await request.body()
