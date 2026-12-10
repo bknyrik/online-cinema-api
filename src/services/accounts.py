@@ -899,23 +899,15 @@ class NotificationService(
         current_user: models.UserModel
     ) -> dict:
         try:
-            self.is_admin_or_moderator_to_use_query(
-                current_user=current_user,
-                query_params=query_params,
-                query_names=("filter_by_user_id",)
-            )
-
             pagination_data, filter_data = (
                 self.get_pagination_data(query_params),
                 self.get_filter_data(query_params)
             )
 
             expressions = self.get_filter_expressions(filter_data)
-
-            if current_user.group.name not in ("admin", "moderator"):
-                expressions.append(
-                    self.model_type.user_id == current_user.id
-                )
+            expressions.append(
+                self.model_type.user_id == current_user.id
+            )
 
             limit, offset = self.get_limit_offset(pagination_data)
             total_notifications = await self.notification_repository.acount(
