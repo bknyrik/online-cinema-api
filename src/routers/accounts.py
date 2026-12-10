@@ -313,7 +313,7 @@ async def delete_current_user_profile(
     "/notifications/",
     response_model=schemas.NotificationListResponseSchema
 )
-async def get_notification_list(
+async def get_current_user_notification_list(
     query_params: schemas.NotificationListQuery,
     db: database.AsyncSessionDep,
     notification_service: services.NotificationServiceDep,
