@@ -1,5 +1,5 @@
 from src.repositories.base import AsyncBaseRepository
-from src.database.models.notifications import NotificationModel
+from src.database.models.accounts import NotificationModel
 
 
 class NotificationRepository(AsyncBaseRepository[NotificationModel]):

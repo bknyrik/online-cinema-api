@@ -3,8 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.services import mixins
-from src.database.models.notifications import NotificationModel
-from src.database.models.accounts import UserModel
+from src.database.models.accounts import UserModel, NotificationModel
 from src.repositories.notifications import NotificationRepository
 
 
