@@ -266,7 +266,6 @@ class NotificationListResponseSchema(BaseModel):
 
 
 class NotificationListParams(PaginationParams):
-    filter_by_user_id: int | None = None
     filter_by_is_read: bool | None = None
 
     model_config = ConfigDict(extra="forbid")
