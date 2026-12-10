@@ -4,7 +4,6 @@ from src.routers import (
     accounts,
     cinema,
     rating,
-    notifications,
     shopping,
     webhooks
 )
@@ -32,11 +31,6 @@ app.include_router(
     rating.router,
     prefix=f"{api_prefix}/rating",
     tags=["rating"]
-)
-app.include_router(
-    notifications.router,
-    prefix=f"{api_prefix}/notifications",
-    tags=["notifications"]
 )
 app.include_router(
     shopping.router,
