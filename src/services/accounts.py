@@ -892,7 +892,7 @@ class NotificationService(
         self.model_type = models.NotificationModel
         self.notification_repository = repositories.NotificationRepository()
 
-    async def get_notification_list(
+    async def get_current_user_notification_list(
         self,
         db: AsyncSession,
         query_params: dict,

@@ -319,7 +319,7 @@ async def get_notification_list(
     notification_service: services.NotificationServiceDep,
     current_user: authentication.CurrentUserDep,
 ) -> dict:
-    return await notification_service.get_notification_list(
+    return await notification_service.get_current_user_notification_list(
         db=db,
         query_params=query_params.model_dump(),
         current_user=current_user
