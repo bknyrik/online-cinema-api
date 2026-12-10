@@ -2,6 +2,7 @@ from __future__ import annotations
 from typing import Literal
 
 from fastapi import BackgroundTasks, HTTPException, status
+from sqlalchemy import ColumnElement
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import joinedload
@@ -18,7 +19,13 @@ from src.repositories import accounts as repositories
 from src.settings import settings
 
 
-class UserService(mixins.ModelItemsMixin):
+class UserService(
+    mixins.PaginationLimitOffsetMixin,
+    mixins.FilterItemsMixin,
+    mixins.SearchItemsMixin,
+    mixins.SortingItemsMixin,
+    mixins.ModelItemsMixin
+):
 
     def __init__(self) -> None:
         self.model_type = models.UserModel
@@ -93,6 +100,76 @@ class UserService(mixins.ModelItemsMixin):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="User account is activated"
+            )
+
+    def get_filter_expressions(
+        self,
+        filter_data: dict
+    ) -> list[ColumnElement[bool]]:
+        expressions = super().get_filter_expressions(filter_data)
+        group = filter_data.get("filter_by_group")
+
+        if group:
+            expressions.append(
+                self.model_type.group.has(models.UserGroupModel.name == group)
+            )
+
+        return expressions
+
+    async def get_user_list(
+        self,
+        db: AsyncSession,
+        query_params: dict,
+    ) -> dict:
+        try:
+            pagination_data, filter_data, search_data, sort_data = (
+                self.get_pagination_data(query_params),
+                self.get_filter_data(query_params),
+                self.get_search_data(query_params),
+                self.get_sort_data(query_params)
+            )
+            limit, offset = self.get_limit_offset(pagination_data)
+            filter_expressions = self.get_filter_expressions(filter_data)
+            search_expressions = self.get_search_expressions(search_data)
+            sort_columns = self.get_sort_columns(
+                sort_data=sort_data,
+                default_data=[self.model_type.id.asc()]
+            )
+            total_users = await self.user_repository.acount(
+                db=db,
+                expressions=filter_expressions
+            )
+            total_pages = self.get_total_pages(
+                total_items=total_users,
+                per_page=pagination_data["per_page"]
+            )
+
+            users = await self.user_repository.aget_all(
+                db=db,
+                load_relationships=[joinedload(self.model_type.group)],
+                expressions=filter_expressions + search_expressions,
+                order_by_columns=sort_columns,
+                limit=limit,
+                offset=offset
+            )
+            prev_page, next_page = self.get_prev_next_urls_pages(
+                "/api/accounts/users/",
+                query_params=query_params,
+                total_pages=total_pages,
+                page=pagination_data["page"]
+            )
+
+            return {
+                "users": users,
+                "total_users": total_users,
+                "total_pages": total_pages,
+                "prev": prev_page,
+                "next": next_page,
+            }
+        except SQLAlchemyError:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while getting list with users"
             )
 
     async def register_user(

@@ -1,9 +1,19 @@
 import datetime
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status, Form, UploadFile, File
+from fastapi import (
+    Depends,
+    HTTPException,
+    status,
+    Form,
+    UploadFile,
+    File,
+    Query
+)
 from pydantic import (
     BaseModel,
+    Field,
+    ConfigDict,
     EmailStr,
     HttpUrl,
     field_validator,
@@ -12,6 +22,8 @@ from pydantic import (
 
 from src.database.models.accounts import UserGroupEnum, GenderEnum
 from src.database.validators import accounts
+from src.schemas.pagination import PaginationParams
+from src.services.mixins import SortingOrderEnum
 
 
 class UserRegistrationRequestSchema(BaseModel):
@@ -87,6 +99,33 @@ class UserDetailResponseSchema(BaseModel):
     @field_serializer("group")
     def serialize_into_str(self, group: UserGroupDetailSchema) -> str:
         return group.name
+
+
+class UserListItemSchema(UserDetailResponseSchema):
+    is_active: bool
+    created_at: datetime.datetime
+    updated_at: datetime.datetime
+
+
+class UserListResponseSchema(BaseModel):
+    users: list[UserListItemSchema]
+    total_users: int
+    total_pages: int
+    prev: str | None
+    next: str | None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class UserListQueryParams(PaginationParams):
+    sort_by_created_at: SortingOrderEnum | None = Field(default=None)
+    sort_by_updated_at: SortingOrderEnum | None = Field(default=None)
+    search_by_email: str | None = Field(default=None)
+    filter_by_is_active: bool | None = Field(default=None)
+    filter_by_group: UserGroupEnum | None = Field(default=None)
+
+
+UserListQuery = Annotated[UserListQueryParams, Query()]
 
 
 class ChangeUserGroupRequestSchema(BaseModel):

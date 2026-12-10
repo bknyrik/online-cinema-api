@@ -12,6 +12,19 @@ from dependencies import (
 router = APIRouter()
 
 
+@router.get("/users/", response_model=schemas.UserListResponseSchema)
+async def get_user_list(
+    db: database.AsyncSessionDep,
+    query_params: schemas.UserListQuery,
+    user_service: services.UserServiceDep,
+    current_user: authentication.CurrentModeratorOrAdminDep
+) -> dict:
+    return await user_service.get_user_list(
+        db=db,
+        query_params=query_params.model_dump()
+    )
+
+
 @router.post(
     "/users/register/",
     status_code=status.HTTP_201_CREATED,
