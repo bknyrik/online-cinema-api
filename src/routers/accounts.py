@@ -310,7 +310,7 @@ async def delete_current_user_profile(
 
 
 @router.get(
-    "/notifications/",
+    "/notifications/me/",
     response_model=schemas.NotificationListResponseSchema
 )
 async def get_current_user_notification_list(
