@@ -22,6 +22,7 @@ from src.settings import settings
 class UserService(
     mixins.PaginationLimitOffsetMixin,
     mixins.FilterItemsMixin,
+    mixins.SearchItemsMixin,
     mixins.ModelItemsMixin
 ):
 
