@@ -117,6 +117,7 @@ class UserListResponseSchema(BaseModel):
 
 
 class UserListQueryParams(PaginationParams):
+    search_by_email: str | None = Field(default=None)
     filter_by_is_active: bool | None = Field(default=None)
     filter_by_group: UserGroupEnum | None = Field(default=None)
 
