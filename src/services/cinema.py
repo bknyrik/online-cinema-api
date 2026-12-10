@@ -9,7 +9,7 @@ from src.database.models import cinema as models
 from src.database.models.accounts import UserModel
 from src.database.models.shopping import OrderItemModel
 from src.repositories import cinema as repositories
-from src.repositories.notifications import NotificationRepository
+from src.repositories.accounts import NotificationRepository
 from src.services import mixins
 
 

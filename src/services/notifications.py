@@ -4,7 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.services import mixins
 from src.database.models.accounts import UserModel, NotificationModel
-from src.repositories.notifications import NotificationRepository
+from src.repositories.accounts import NotificationRepository
 
 
 class NotificationService(
