@@ -121,15 +121,17 @@ class UserService(
         query_params: dict,
     ) -> dict:
         try:
-            pagination_data, filter_data = (
+            pagination_data, filter_data, search_data = (
                 self.get_pagination_data(query_params),
-                self.get_filter_data(query_params)
+                self.get_filter_data(query_params),
+                self.get_search_data(query_params)
             )
             limit, offset = self.get_limit_offset(pagination_data)
-            expressions = self.get_filter_expressions(filter_data)
+            filter_expressions = self.get_filter_expressions(filter_data)
+            search_expressions = self.get_search_expressions(search_data)
             total_users = await self.user_repository.acount(
                 db=db,
-                expressions=expressions
+                expressions=filter_expressions
             )
             total_pages = self.get_total_pages(
                 total_items=total_users,
@@ -139,7 +141,7 @@ class UserService(
             users = await self.user_repository.aget_all(
                 db=db,
                 load_relationships=[joinedload(self.model_type.group)],
-                expressions=expressions,
+                expressions=filter_expressions + search_expressions,
                 limit=limit,
                 offset=offset
             )
