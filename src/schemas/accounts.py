@@ -23,6 +23,7 @@ from pydantic import (
 from src.database.models.accounts import UserGroupEnum, GenderEnum
 from src.database.validators import accounts
 from src.schemas.pagination import PaginationParams
+from src.services.mixins import SortingOrderEnum
 
 
 class UserRegistrationRequestSchema(BaseModel):
@@ -117,6 +118,8 @@ class UserListResponseSchema(BaseModel):
 
 
 class UserListQueryParams(PaginationParams):
+    sort_by_created_at: SortingOrderEnum | None = Field(default=None)
+    sort_by_updated_at: SortingOrderEnum | None = Field(default=None)
     search_by_email: str | None = Field(default=None)
     filter_by_is_active: bool | None = Field(default=None)
     filter_by_group: UserGroupEnum | None = Field(default=None)
