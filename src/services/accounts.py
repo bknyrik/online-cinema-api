@@ -23,6 +23,7 @@ class UserService(
     mixins.PaginationLimitOffsetMixin,
     mixins.FilterItemsMixin,
     mixins.SearchItemsMixin,
+    mixins.SortingItemsMixin,
     mixins.ModelItemsMixin
 ):
 
