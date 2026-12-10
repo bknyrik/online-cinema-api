@@ -250,7 +250,7 @@ UserProfileForm = Annotated[
 
 class NotificationDetailSchema(BaseModel):
     id: int
-    created_at: datetime
+    created_at: datetime.datetime
     is_read: bool
     text: str
 
