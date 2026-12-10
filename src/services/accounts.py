@@ -2,6 +2,7 @@ from __future__ import annotations
 from typing import Literal
 
 from fastapi import BackgroundTasks, HTTPException, status
+from sqlalchemy import ColumnElement
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import joinedload
@@ -98,6 +99,20 @@ class UserService(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="User account is activated"
             )
+
+    def get_filter_expressions(
+        self,
+        filter_data: dict
+    ) -> list[ColumnElement[bool]]:
+        expressions = super().get_filter_expressions(filter_data)
+        group = filter_data.get("filter_by_group")
+
+        if group:
+            expressions.append(
+                self.model_type.group.has(models.UserGroupModel.name == group)
+            )
+
+        return expressions
 
     async def register_user(
         self,
