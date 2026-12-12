@@ -88,7 +88,10 @@ async def delete_movie(
     )
 
 
-@router.post("/movies/{movie_id}/upload-image/")
+@router.post(
+    "/movies/{movie_id}/upload-image/",
+    response_model=schemas.MovieUploadImageResponseSchema
+)
 async def upload_movie_image(
     movie_id: int,
     db: database.AsyncSessionDep,
