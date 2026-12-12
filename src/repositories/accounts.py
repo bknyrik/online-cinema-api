@@ -35,3 +35,9 @@ class UserProfileRepository(AsyncBaseRepository[models.UserProfileModel]):
 
     def __init__(self) -> None:
         super().__init__(models.UserProfileModel)
+
+
+class NotificationRepository(AsyncBaseRepository[models.NotificationModel]):
+
+    def __init__(self) -> None:
+        super().__init__(models.NotificationModel)

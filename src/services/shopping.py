@@ -11,7 +11,7 @@ from src.database.models.accounts import UserModel
 from src.database.models.cinema import MovieModel
 from src.repositories import shopping as repositories
 from src.repositories.cinema import MovieRepository
-from src.repositories.notifications import NotificationRepository
+from src.repositories.accounts import NotificationRepository
 from src.services import mixins, payment
 
 

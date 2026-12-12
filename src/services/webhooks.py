@@ -5,7 +5,7 @@ from sqlalchemy.orm import joinedload
 
 from src.settings import settings
 from src.repositories import shopping as repositories
-from src.repositories.notifications import NotificationRepository
+from src.repositories.accounts import NotificationRepository
 from src.database.models import shopping as models
 from src.services.payment import StripeService
 from src.services.email_sender import EmailSenderService

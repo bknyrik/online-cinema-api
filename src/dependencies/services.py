@@ -13,7 +13,6 @@ from src.services import (
     accounts,
     cinema,
     rating,
-    notifications,
     shopping,
     webhooks
 )
@@ -79,7 +78,7 @@ CertificationServiceDep = Annotated[cinema.CertificationService, Depends()]
 DirectorServiceDep = Annotated[cinema.DirectorService, Depends()]
 MovieServiceDep = Annotated[cinema.MovieService, Depends()]
 NotificationServiceDep = Annotated[
-    notifications.NotificationService,
+    accounts.NotificationService,
     Depends()
 ]
 MovieLikeServiceDep = Annotated[

@@ -11,7 +11,8 @@ from sqlalchemy import (
     UniqueConstraint,
     Text,
     Date,
-    func
+    func,
+    text
 )
 from sqlalchemy.orm import relationship
 from enum import StrEnum, auto
@@ -215,3 +216,25 @@ class UserProfileModel(Base):
         back_populates="profile",
         cascade="all, delete-orphan"
     )
+
+
+class NotificationModel(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+    is_read = Column(
+        Boolean,
+        server_default=text("false"),
+        nullable=False
+    )
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False
+    )
+    text = Column(Text, nullable=False)
