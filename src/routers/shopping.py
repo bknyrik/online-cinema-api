@@ -271,7 +271,8 @@ async def create_payment(
         db=db,
         data=data.model_dump(),
         current_user=current_user,
-        stripe_service=stripe_service
+        stripe_service=stripe_service,
+        s3_service=s3_service
     )
 
 
