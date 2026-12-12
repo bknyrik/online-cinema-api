@@ -8,12 +8,12 @@ from pydantic import (
     ConfigDict,
     field_validator,
     field_serializer,
-    Field,
-    HttpUrl
+    Field
 )
 
 from src.schemas.pagination import PaginationParams
 from src.services.mixins import SortingOrderEnum
+from src.dependencies import services
 
 
 class DirectorDetailResponseSchema(BaseModel):
@@ -281,6 +281,18 @@ class MovieUploadImageFormData(BaseModel):
         return cls(
             image=image
         )
+
+
+class MovieUploadImageResponseSchema(BaseModel):
+    image: str | None
+
+    @field_serializer("image")
+    def serialize_into_url(self, image: str | None) -> str | None:
+        s3_service = services.get_s3_service()
+        if image:
+            return f"{s3_service.root_image_url}{image}"
+
+        return image
 
 
 MovieUploadImageForm = Annotated[
