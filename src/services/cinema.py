@@ -364,7 +364,15 @@ class MovieService(
             self.validate_item_by_id_not_found(movie, movie_id, "Movie")
             image_url = None
 
-            if data.get("image"):
+            if not data.get("image") and movie.image:
+                s3_service.delete_image(movie.image)
+                movie.image = None
+                await db.commit()
+
+            elif data.get("image"):
+                if movie.image:
+                    s3_service.delete_image(movie.image)
+
                 image_key = s3_service.upload_image(
                     identifier=movie_id,
                     image=data["image"],
