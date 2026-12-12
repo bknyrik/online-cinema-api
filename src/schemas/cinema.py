@@ -138,7 +138,7 @@ class MovieDetailBaseSchema(BaseModel):
     gross: float
     description: str
     price: float
-    image: HttpUrl | None
+    image: str | None
 
 
 class MovieDetailItemSchema(MovieDetailBaseSchema):
