@@ -1,7 +1,7 @@
 from typing import Annotated
 from decimal import Decimal
 
-from fastapi import Query, UploadFile, Form
+from fastapi import Query, UploadFile, Form, Depends
 from pydantic import (
     BaseModel,
     UUID4,
@@ -281,6 +281,12 @@ class MovieUploadImageFormData(BaseModel):
         return cls(
             image=image
         )
+
+
+MovieUploadImageForm = Annotated[
+    MovieUploadImageFormData,
+    Depends(MovieUploadImageFormData.as_form)
+]
 
 
 class MovieListParams(PaginationParams):
