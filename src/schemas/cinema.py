@@ -1,7 +1,7 @@
 from typing import Annotated
 from decimal import Decimal
 
-from fastapi import Query
+from fastapi import Query, UploadFile, Form
 from pydantic import (
     BaseModel,
     UUID4,
@@ -268,6 +268,19 @@ class MovieUpdateRequestSchema(MovieDataRequestSchema):
     directors: list[int] | None = Field(
         default=None,
     )
+
+
+class MovieUploadImageFormData(BaseModel):
+    image: UploadFile | None = Form(default=None)
+
+    @classmethod
+    def as_form(
+        cls,
+        image: UploadFile | None = Form(default=None),
+    ) -> "MovieUploadImageFormData":
+        return cls(
+            image=image
+        )
 
 
 class MovieListParams(PaginationParams):
