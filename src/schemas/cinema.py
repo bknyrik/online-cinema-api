@@ -8,7 +8,8 @@ from pydantic import (
     ConfigDict,
     field_validator,
     field_serializer,
-    Field
+    Field,
+    HttpUrl
 )
 
 from src.schemas.pagination import PaginationParams
@@ -137,6 +138,7 @@ class MovieDetailBaseSchema(BaseModel):
     gross: float
     description: str
     price: float
+    image: HttpUrl | None
 
 
 class MovieDetailItemSchema(MovieDetailBaseSchema):
