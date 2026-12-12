@@ -42,7 +42,8 @@ class S3Service:
         identifier: int,
         image: UploadFile,
         key_prefix: str,
-        image_prefix: str
+        image_prefix: str,
+        extra_args: dict | None = None,
     ) -> str:
         if not image.content_type.startswith("image/"):
             raise HTTPException(
@@ -56,7 +57,8 @@ class S3Service:
         self.client.upload_fileobj(
             Fileobj=image.file,
             Bucket=self.bucket_name,
-            Key=key
+            Key=key,
+            ExtraArgs=extra_args or {}
         )
 
         return key
