@@ -362,7 +362,6 @@ class MovieService(
             )
 
             self.validate_item_by_id_not_found(movie, movie_id, "Movie")
-            image_url = None
 
             if not data.get("image") and movie.image:
                 s3_service.delete_image(movie.image)
@@ -381,9 +380,8 @@ class MovieService(
                 )
                 movie.image = image_key
                 await db.commit()
-                image_url = s3_service.root_image_url + image_key
 
-            return {"image": image_url}
+            return {"image": movie.image}
         except (SQLAlchemyError, Boto3Error):
             await db.rollback()
             raise HTTPException(
