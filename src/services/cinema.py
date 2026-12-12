@@ -376,7 +376,11 @@ class MovieService(
                     identifier=movie_id,
                     image=data["image"],
                     image_prefix="movie",
-                    key_prefix="Movies"
+                    key_prefix="Movies",
+                    extra_args={
+                        "ContentType": data["image"].content_type,
+                        "ContentDisposition": "inline"
+                    }
                 )
                 movie.image = image_key
                 await db.commit()
