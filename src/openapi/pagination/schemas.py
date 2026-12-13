@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 
 
-class PageNotFound(BaseModel):
+class PageNotFoundSchema(BaseModel):
     detail: str = "Page not found"
