@@ -416,6 +416,10 @@ async def update_star(
 @router.delete(
     "/stars/{star_id}/",
     status_code=status.HTTP_204_NO_CONTENT,
+    description=(
+        "Deletes star by by given id if it exists. "
+        "Only authorized moderator or admin can delete a star."
+    ),
     responses=responses.DELETE_STAR_RESPONSES
 )
 async def delete_star(
