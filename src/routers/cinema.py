@@ -397,7 +397,8 @@ async def create_star(
 
 @router.put(
     "/stars/{star_id}/",
-    response_model=schemas.StarDetailResponseSchema
+    response_model=schemas.StarDetailResponseSchema,
+    responses=responses.UPDATE_STAR_RESPONSES
 )
 async def update_star(
     star_id: int,
