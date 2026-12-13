@@ -382,6 +382,10 @@ async def get_star_detail(
     "/stars/",
     status_code=status.HTTP_201_CREATED,
     response_model=schemas.StarDetailResponseSchema,
+    description=(
+        "Creates a star with unique name."
+        "Only authorized moderator or admin can create a star."
+    ),
     responses=responses.CREATE_STAR_RESPONSES
 )
 async def create_star(
