@@ -398,6 +398,10 @@ async def create_star(
 @router.put(
     "/stars/{star_id}/",
     response_model=schemas.StarDetailResponseSchema,
+    description=(
+        "Create star with unique name. "
+        "Only authorized moderator or admin can create a star."
+    ),
     responses=responses.UPDATE_STAR_RESPONSES
 )
 async def update_star(
