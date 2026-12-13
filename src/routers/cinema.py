@@ -4,7 +4,7 @@ from src.schemas import cinema as schemas
 from src.schemas import pagination
 from src.dependencies import database, authentication, services
 from src.database.models import cinema as models
-
+from openapi.responses import cinema as responses
 
 router = APIRouter()
 
@@ -415,7 +415,8 @@ async def update_star(
 
 @router.delete(
     "/stars/{star_id}/",
-    status_code=status.HTTP_204_NO_CONTENT
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=responses.DELETE_STAR_RESPONSES
 )
 async def delete_star(
     star_id: int,
