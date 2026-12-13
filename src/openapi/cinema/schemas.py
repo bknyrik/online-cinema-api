@@ -11,3 +11,20 @@ class StarNotFoundSchema(BaseModel):
 
 class StarExistsSchema(BaseModel):
     detail: str = "Star with name 'Star' exists"
+
+
+class StarIdInvalidTypeSchema(BaseModel):
+    detail: list[dict] = [
+        {
+            "type": "int_parsing",
+            "loc": [
+                "path",
+                "star_id"
+            ],
+            "msg": (
+                "Input should be a valid integer, "
+                "unable to parse string as an integer"
+            ),
+            "input": "not a number"
+        }
+    ]
