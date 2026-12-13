@@ -1,6 +1,7 @@
 from fastapi import status
 
-from src.openapi.schemas import cinema, accounts
+from src.openapi.cinema import schemas as cinema
+from src.openapi.schemas import accounts
 from src.openapi.cinema import examples
 
 
