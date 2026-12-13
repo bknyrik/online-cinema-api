@@ -3,6 +3,20 @@ from fastapi import status
 from src.openapi.cinema import schemas as cinema
 from src.openapi.accounts import schemas as accounts
 from src.openapi.cinema import examples
+from src.openapi.pagination.schemas import PageNotFound
+from src.openapi.pagination.examples import PAGINATION_INVALID_QUERY_EXAMPLES
+
+
+LIST_STAR_RESPONSES = {
+    status.HTTP_404_NOT_FOUND: {"model": PageNotFound},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "content": {
+            "application/json": {
+                "examples": PAGINATION_INVALID_QUERY_EXAMPLES
+            }
+        }
+    }
+}
 
 
 DETAIL_STAR_RESPONSES = {
