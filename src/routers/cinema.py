@@ -366,6 +366,7 @@ async def get_star_list(
 @router.get(
     "/stars/{star_id}/",
     response_model=schemas.StarDetailResponseSchema,
+    description="Returns a star by id if it exists.",
     responses=responses.DETAIL_STAR_RESPONSES
 )
 async def get_star_detail(
