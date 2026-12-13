@@ -7,6 +7,13 @@ from src.openapi.pagination.schemas import PageNotFoundSchema
 from src.openapi.pagination.examples import PAGINATION_INVALID_QUERY_EXAMPLES
 
 
+DIRECTOR_DELETE_RESPONSES = {
+    status.HTTP_401_UNAUTHORIZED: {"model": accounts.NotAuthenticatedSchema},
+    status.HTTP_403_FORBIDDEN: {"model": accounts.IsNotModeratorOrAdminSchema},
+    status.HTTP_404_NOT_FOUND: {"model": cinema.DirectorNotFoundSchema},
+}
+
+
 LIST_STAR_RESPONSES = {
     status.HTTP_404_NOT_FOUND: {"model": PageNotFoundSchema},
     status.HTTP_422_UNPROCESSABLE_CONTENT: {
