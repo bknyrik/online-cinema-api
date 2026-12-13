@@ -13,11 +13,7 @@ UPDATE_STAR_RESPONSES = {
     status.HTTP_422_UNPROCESSABLE_CONTENT: {
         "content": {
             "application/json": {
-                "examples": {
-                    "Name is too short": examples.STAR_NAME_IS_TOO_SHORT_EXAMPLE,
-                    "Name is too long": examples.STAR_NAME_IS_TOO_LONG_EXAMPLE,
-                    "Field name is required": examples.FIELD_NAME_IS_REQUIRED_EXAMPLE,
-                }
+                "examples": examples.STAR_NAME_INVALID_DATA_EXAMPLES
             }
         }
     }
