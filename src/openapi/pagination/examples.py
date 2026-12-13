@@ -33,3 +33,8 @@ PER_PAGE_LESS_THAN_1_EXAMPLE = Example(
         ]
     }
 )
+
+PAGINATION_INVALID_QUERY_EXAMPLES = {
+    "Page less than 1": PAGE_LESS_THAN_1_EXAMPLE,
+    "Per page less than 1": PER_PAGE_LESS_THAN_1_EXAMPLE
+}
