@@ -400,8 +400,8 @@ async def create_star(
     "/stars/{star_id}/",
     response_model=schemas.StarDetailResponseSchema,
     description=(
-        "Create star with unique name. "
-        "Only authorized moderator or admin can create a star."
+        "Updates star by id with unique name. "
+        "Only authorized moderator or admin can update a star."
     ),
     responses=responses.UPDATE_STAR_RESPONSES
 )
