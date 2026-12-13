@@ -123,6 +123,7 @@ class MovieModel(Base):
         ForeignKey("certifications.id", ondelete="CASCADE"),
         nullable=False,
     )
+    image = Column(String(255), nullable=True)
     certification = relationship(CertificationModel, back_populates="movies")
     genres = relationship(
         GenreModel,

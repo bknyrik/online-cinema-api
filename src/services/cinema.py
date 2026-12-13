@@ -4,6 +4,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import joinedload
+from boto3.exceptions import Boto3Error
 
 from src.database.models import cinema as models
 from src.database.models.accounts import UserModel
@@ -11,6 +12,7 @@ from src.database.models.shopping import OrderItemModel
 from src.repositories import cinema as repositories
 from src.repositories.accounts import NotificationRepository
 from src.services import mixins
+from src.services.s3 import S3Service
 
 
 class MovieService(
@@ -346,7 +348,50 @@ class MovieService(
                 detail="An error occurred while movie deletion"
             )
 
+    async def upload_movie_image(
+        self,
+        movie_id: int,
+        db: AsyncSession,
+        s3_service: S3Service,
+        data: dict
+    ) -> dict:
+        try:
+            movie = await self.movie_repository.aget_by_id(
+                db=db,
+                id_=movie_id
+            )
 
+            self.validate_item_by_id_not_found(movie, movie_id, "Movie")
+
+            if not data.get("image") and movie.image:
+                s3_service.delete_image(movie.image)
+                movie.image = None
+                await db.commit()
+
+            elif data.get("image"):
+                if movie.image:
+                    s3_service.delete_image(movie.image)
+
+                image_key = s3_service.upload_image(
+                    identifier=movie_id,
+                    image=data["image"],
+                    image_prefix="movie",
+                    key_prefix="Movies",
+                    extra_args={
+                        "ContentType": data["image"].content_type,
+                        "ContentDisposition": "inline"
+                    }
+                )
+                movie.image = image_key
+                await db.commit()
+
+            return {"image": movie.image}
+        except (SQLAlchemyError, Boto3Error):
+            await db.rollback()
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="An error occurred while uploading movie image"
+            )
 
 class CertificationService(
     mixins.PaginationLimitOffsetMixin,

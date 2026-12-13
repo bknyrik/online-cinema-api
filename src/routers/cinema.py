@@ -88,6 +88,26 @@ async def delete_movie(
     )
 
 
+@router.post(
+    "/movies/{movie_id}/upload-image/",
+    response_model=schemas.MovieUploadImageResponseSchema
+)
+async def upload_movie_image(
+    movie_id: int,
+    db: database.AsyncSessionDep,
+    data: schemas.MovieUploadImageForm,
+    movie_service: services.MovieServiceDep,
+    s3_service: services.S3ServiceDep,
+    current_user: authentication.CurrentModeratorOrAdminDep
+) -> dict:
+    return await movie_service.upload_movie_image(
+        movie_id=movie_id,
+        db=db,
+        data=data.model_dump(),
+        s3_service=s3_service
+    )
+
+
 @router.get(
     "/genres/",
     response_model=schemas.GenreListResponseSchema

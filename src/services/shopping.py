@@ -12,7 +12,7 @@ from src.database.models.cinema import MovieModel
 from src.repositories import shopping as repositories
 from src.repositories.cinema import MovieRepository
 from src.repositories.accounts import NotificationRepository
-from src.services import mixins, payment
+from src.services import mixins, payment, s3
 
 
 class CartService(
@@ -692,6 +692,7 @@ class PaymentService(
         db: AsyncSession,
         data: dict,
         stripe_service: payment.StripeService,
+        s3_service: s3.S3Service,
         current_user: UserModel
     ) -> dict:
         try:
@@ -741,7 +742,11 @@ class PaymentService(
                         "currency": "usd",
                         "product_data": {
                             "name": order_item.movie.name,
-                            "description": order_item.movie.description
+                            "description": order_item.movie.description,
+                            "images": (
+                                [s3_service.get_image_url(order_item.movie.image)]
+                                if order_item.movie.image is not None else []
+                            )
                         },
                         "unit_amount_decimal": order_item.price_at_order,
                     },

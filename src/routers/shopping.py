@@ -264,13 +264,15 @@ async def create_payment(
     data: schemas.PaymentCreateRequestSchema,
     current_user: authentication.CurrentUserDep,
     payment_service: services.PaymentServiceDep,
-    stripe_service: services.StripeServiceDep
+    stripe_service: services.StripeServiceDep,
+    s3_service: services.S3ServiceDep
 ) -> dict:
     return await payment_service.create_payment(
         db=db,
         data=data.model_dump(),
         current_user=current_user,
-        stripe_service=stripe_service
+        stripe_service=stripe_service,
+        s3_service=s3_service
     )
 
 
