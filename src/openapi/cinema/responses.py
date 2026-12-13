@@ -5,6 +5,20 @@ from src.openapi.accounts import schemas as accounts
 from src.openapi.cinema import examples
 
 
+CREATE_STAR_RESPONSES = {
+    status.HTTP_400_BAD_REQUEST: {"model": cinema.StarExistsSchema},
+    status.HTTP_401_UNAUTHORIZED: {"model": accounts.NotAuthenticatedSchema},
+    status.HTTP_403_FORBIDDEN: {"model": accounts.IsNotModeratorOrAdminSchema},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "content": {
+            "application/json": {
+                "examples": examples.STAR_NAME_INVALID_DATA_EXAMPLES
+            }
+        }
+    }
+}
+
+
 UPDATE_STAR_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: {"model": cinema.StarExistsSchema},
     status.HTTP_401_UNAUTHORIZED: {"model": accounts.NotAuthenticatedSchema},
