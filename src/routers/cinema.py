@@ -351,6 +351,7 @@ async def delete_director(
 @router.get(
     "/stars/",
     response_model=schemas.StarListResponseSchema,
+    description="Returns list with stars. This list can be paginated.",
     responses=responses.LIST_STAR_RESPONSES
 )
 async def get_star_list(
