@@ -41,3 +41,9 @@ STAR_NAME_IS_TOO_LONG_EXAMPLE = Example(
         ]
     }
 )
+
+STAR_NAME_INVALID_DATA_EXAMPLES = {
+    "Name is too short": STAR_NAME_IS_TOO_SHORT_EXAMPLE,
+    "Name is too long": STAR_NAME_IS_TOO_LONG_EXAMPLE,
+    "Field name is required": FIELD_NAME_IS_REQUIRED_EXAMPLE,
+}
