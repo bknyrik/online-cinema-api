@@ -4,7 +4,7 @@ from src.schemas import cinema as schemas
 from src.schemas import pagination
 from src.dependencies import database, authentication, services
 from src.database.models import cinema as models
-from openapi.responses import cinema as responses
+from openapi.cinema import responses
 
 router = APIRouter()
 

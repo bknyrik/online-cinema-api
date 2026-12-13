@@ -1,4 +1,5 @@
 from fastapi import status
+
 from openapi.schemas import cinema, accounts
 
 
