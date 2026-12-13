@@ -381,7 +381,8 @@ async def get_star_detail(
 @router.post(
     "/stars/",
     status_code=status.HTTP_201_CREATED,
-    response_model=schemas.StarDetailResponseSchema
+    response_model=schemas.StarDetailResponseSchema,
+    responses=responses.CREATE_STAR_RESPONSES
 )
 async def create_star(
     data: schemas.StarDataRequestSchema,
