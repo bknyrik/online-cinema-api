@@ -1,6 +1,5 @@
 from fastapi.openapi.models import Example
 
-
 STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value={
         "detail": [
@@ -13,6 +12,20 @@ STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
                 "msg": "String should have at least 3 characters",
                 "input": "",
                 "ctx": {"min_length": 3}
+            }
+        ]
+    }
+)
+
+STAR_NAME_IS_TOO_LONG_EXAMPLE = Example(
+    value={
+        "detail": [
+            {
+                "type": "string_too_long",
+                "loc": ["body", "name"],
+                "msg": "String should have at most 64 characters",
+                "input": "ExampleExample...",
+                "ctx": {"max_length": 64}
             }
         ]
     }
