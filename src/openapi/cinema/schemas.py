@@ -20,6 +20,11 @@ class DirectorNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
 
+class DirectorIdInvalidTypeSchema(BaseModel):
+    detail: list[dict] = deepcopy(_PARAMETER_ID_HAS_INVALID_TYPE_VALUE)
+    detail[0]["loc"] = ["path", "director_id"]
+
+
 class StarNotFoundSchema(BaseModel):
     detail: str = "Star with id 999 not found"
 
