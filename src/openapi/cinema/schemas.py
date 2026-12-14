@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from pydantic import BaseModel
 
 
@@ -27,17 +29,5 @@ class StarExistsSchema(BaseModel):
 
 
 class StarIdInvalidTypeSchema(BaseModel):
-    detail: list[dict] = [
-        {
-            "type": "int_parsing",
-            "loc": [
-                "path",
-                "star_id"
-            ],
-            "msg": (
-                "Input should be a valid integer, "
-                "unable to parse string as an integer"
-            ),
-            "input": "not a number"
-        }
-    ]
+    detail: list[dict] = deepcopy(_PARAMETER_ID_HAS_INVALID_TYPE_VALUE)
+    detail[0]["loc"] = ["path", "star_id"]
