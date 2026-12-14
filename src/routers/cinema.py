@@ -257,6 +257,10 @@ async def update_certification(
 @router.delete(
     "/certifications/{certification_id}/",
     status_code=status.HTTP_204_NO_CONTENT,
+    description=(
+        "Deletes certification by id if it exists. "
+        "Only authorized moderator or admin can delete a certification."
+    ),
     responses=responses.DELETE_CERTIFICATION_RESPONSES
 )
 async def delete_certification(
