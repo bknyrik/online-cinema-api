@@ -231,7 +231,8 @@ async def get_certification_detail(
     description=(
         "Takes data and returns new certification. "
         "Only authorized moderator or admin can create a certification."
-    )
+    ),
+    responses=responses.CREATE_CERTIFICATION_RESPONSES
 )
 async def create_certification(
     data: schemas.CertificationDataRequestSchema,
