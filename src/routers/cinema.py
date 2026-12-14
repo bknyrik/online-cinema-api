@@ -302,6 +302,10 @@ async def get_director_detail(
     "/directors/",
     response_model=schemas.DirectorDetailResponseSchema,
     status_code=status.HTTP_201_CREATED,
+    description=(
+        "Takes data and returns new directory."
+        " Only authorized moderator or admin can create a directory."
+    ),
     responses=responses.CREATE_DIRECTOR_RESPONSES
 )
 async def create_director(
