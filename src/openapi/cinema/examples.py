@@ -55,6 +55,13 @@ DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     )
 )
 
+DIRECTOR_NAME_IS_TOO_LONG_EXAMPLE = Example(
+    value=_get_field_name_is_too_long_value(
+        msg="String should have at most 128 characters",
+        ctx={"max_length": 128}
+    )
+)
+
 STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 3 characters",
