@@ -19,6 +19,22 @@ def _get_field_name_is_too_short_value(**kwargs) -> dict:
     return value
 
 
+def _get_field_name_is_too_long_value(**kwargs) -> dict:
+    value = {
+        "detail": [
+            {
+                "type": "string_too_long",
+                "loc": ["body", "name"],
+                "msg": None,
+                "input": "ExampleExample...",
+                "ctx": None
+            }
+        ]
+    }
+    value["detail"][0].update(kwargs)
+    return value
+
+
 FIELD_NAME_IS_REQUIRED_EXAMPLE = Example(
     value={
         "detail": [
