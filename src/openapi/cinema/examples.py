@@ -62,6 +62,12 @@ DIRECTOR_NAME_IS_TOO_LONG_EXAMPLE = Example(
     )
 )
 
+DIRECTOR_CREATE_INVALID_DATA_EXAMPLES = {
+    "Name is too short": DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE,
+    "Name is too long": DIRECTOR_NAME_IS_TOO_LONG_EXAMPLE,
+    "Field name is required": FIELD_NAME_IS_REQUIRED_EXAMPLE
+}
+
 STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 3 characters",
