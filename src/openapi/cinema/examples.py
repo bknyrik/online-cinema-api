@@ -48,6 +48,22 @@ FIELD_NAME_IS_REQUIRED_EXAMPLE = Example(
     }
 )
 
+FIELD_NAME_HAS_INVALID_TYPE_EXAMPLE = Example(
+    value={
+        "detail": [
+            {
+                "type": "string_type",
+                "loc": [
+                    "body",
+                    "name"
+                ],
+                "msg": "Input should be a valid string",
+                "input": 1
+            }
+        ]
+    }
+)
+
 DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 5 characters",
