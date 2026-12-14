@@ -66,4 +66,7 @@ DELETE_STAR_RESPONSES = {
         "model": accounts.IsNotModeratorOrAdminSchema
     },
     status.HTTP_404_NOT_FOUND: {"model": cinema.StarNotFoundSchema},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "model": cinema.StarIdInvalidTypeSchema,
+    }
 }
