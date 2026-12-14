@@ -6,6 +6,30 @@ from src.openapi.cinema import examples
 from src.openapi.pagination.schemas import PageNotFoundSchema
 from src.openapi.pagination.examples import PAGINATION_INVALID_QUERY_EXAMPLES
 
+
+UPDATE_CERTIFICATION_RESPONSES = {
+    status.HTTP_400_BAD_REQUEST: {
+        "model": cinema.CertificationExistsSchema,
+    },
+    status.HTTP_401_UNAUTHORIZED: {
+        "model": accounts.NotAuthenticatedSchema
+    },
+    status.HTTP_403_FORBIDDEN: {
+        "model": accounts.IsNotModeratorOrAdminSchema
+    },
+    status.HTTP_404_NOT_FOUND: {
+        "model": cinema.CertificationNotFoundSchema
+    },
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "content": {
+            "application/json": {
+                "examples": examples.CERTIFICATION_UPDATE_INVALID_DATA_EXAMPLES
+            }
+        }
+    }
+}
+
+
 DELETE_CERTIFICATION_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: {"model": accounts.NotAuthenticatedSchema},
     status.HTTP_403_FORBIDDEN: {"model": accounts.IsNotModeratorOrAdminSchema},
