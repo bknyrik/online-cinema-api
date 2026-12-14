@@ -20,6 +20,11 @@ class CertificationNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
 
+class CertificationIdInvalidTypeSchema(BaseModel):
+    detail: list[dict] = deepcopy(_PARAMETER_ID_HAS_INVALID_TYPE_VALUE)
+    detail[0]["loc"] = ["path", "certification_id"]
+
+
 class DirectorNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
