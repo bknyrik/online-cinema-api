@@ -336,7 +336,8 @@ async def update_director(
 
 @router.delete(
     "/directors/{director_id}/",
-     status_code=status.HTTP_204_NO_CONTENT
+     status_code=status.HTTP_204_NO_CONTENT,
+     responses=responses.DIRECTOR_DELETE_RESPONSES
 )
 async def delete_director(
     director_id: int,
