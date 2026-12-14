@@ -300,7 +300,8 @@ async def get_director_detail(
 @router.post(
     "/directors/",
     response_model=schemas.DirectorDetailResponseSchema,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
+    responses=responses.CREATE_DIRECTOR_RESPONSES
 )
 async def create_director(
     data: schemas.DirectorDataRequestSchema,
