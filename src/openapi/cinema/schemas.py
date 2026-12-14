@@ -25,6 +25,10 @@ class CertificationIdInvalidTypeSchema(BaseModel):
     detail[0]["loc"] = ["path", "certification_id"]
 
 
+class CertificationExistsSchema(BaseModel):
+    detail: str = "Certification with name 'Certification' exists"
+
+
 class DirectorNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
