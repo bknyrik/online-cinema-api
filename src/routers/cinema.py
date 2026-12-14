@@ -195,7 +195,8 @@ async def delete_genre(
     description=(
         "Returns list with certifications. "
         "This list can be paginated."
-    )
+    ),
+    responses=responses.CERTIFICATION_LIST_RESPONSES
 )
 async def get_certification_list(
     query_params: pagination.PaginationQuery,
