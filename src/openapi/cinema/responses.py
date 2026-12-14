@@ -38,7 +38,7 @@ CREATE_STAR_RESPONSES = {
     status.HTTP_422_UNPROCESSABLE_CONTENT: {
         "content": {
             "application/json": {
-                "examples": examples.STAR_NAME_INVALID_DATA_EXAMPLES
+                "examples": examples.STAR_CREATE_INVALID_DATA_EXAMPLES
             }
         }
     }
@@ -53,7 +53,7 @@ UPDATE_STAR_RESPONSES = {
     status.HTTP_422_UNPROCESSABLE_CONTENT: {
         "content": {
             "application/json": {
-                "examples": examples.STAR_NAME_INVALID_DATA_EXAMPLES
+                "examples": examples.STAR_CREATE_INVALID_DATA_EXAMPLES
             }
         }
     }
