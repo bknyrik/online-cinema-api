@@ -285,6 +285,7 @@ async def get_director_list(
 @router.get(
     "/directors/{director_id}/",
     response_model=schemas.DirectorDetailResponseSchema,
+    description="Returns director by id if it exists.",
     responses=responses.DETAIL_DIRECTOR_RESPONSES
 )
 async def get_director_detail(
