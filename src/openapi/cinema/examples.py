@@ -67,6 +67,13 @@ FIELD_NAME_HAS_INVALID_TYPE_EXAMPLE = Example(
     }
 )
 
+CERTIFICATION_NAME_IS_TOO_SHORT_EXAMPLE = Example(
+    value=_get_field_name_is_too_short_value(
+        msg="String should have at least 1 characters",
+        ctx={"min_length": 1}
+    )
+)
+
 DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 5 characters",
