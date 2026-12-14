@@ -63,17 +63,10 @@ STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
 )
 
 STAR_NAME_IS_TOO_LONG_EXAMPLE = Example(
-    value={
-        "detail": [
-            {
-                "type": "string_too_long",
-                "loc": ["body", "name"],
-                "msg": "String should have at most 64 characters",
-                "input": "ExampleExample...",
-                "ctx": {"max_length": 64}
-            }
-        ]
-    }
+    value=_get_field_name_is_too_long_value(
+        msg="String should have at most 64 characters",
+        ctx={"max_length": 64}
+    )
 )
 
 STAR_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
