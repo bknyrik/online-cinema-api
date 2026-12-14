@@ -356,7 +356,7 @@ async def update_director(
          "Deletes director by id if it exists."
          " Only authorized moderator or admin can delete a director."
      ),
-     responses=responses.DIRECTOR_DELETE_RESPONSES
+     responses=responses.DELETE_DIRECTOR_RESPONSES
 )
 async def delete_director(
     director_id: int,
