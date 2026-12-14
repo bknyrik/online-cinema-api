@@ -25,6 +25,10 @@ class DirectorIdInvalidTypeSchema(BaseModel):
     detail[0]["loc"] = ["path", "director_id"]
 
 
+class DirectorExistsSchema(BaseModel):
+    detail: str = "Director with name 'Director' exists"
+
+
 class StarNotFoundSchema(BaseModel):
     detail: str = "Star with id 999 not found"
 
