@@ -58,6 +58,9 @@ DIRECTOR_DELETE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: {"model": accounts.NotAuthenticatedSchema},
     status.HTTP_403_FORBIDDEN: {"model": accounts.IsNotModeratorOrAdminSchema},
     status.HTTP_404_NOT_FOUND: {"model": cinema.DirectorNotFoundSchema},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "model": cinema.DirectorIdInvalidTypeSchema
+    }
 }
 
 
