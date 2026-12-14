@@ -3,6 +3,22 @@ from fastapi.openapi.models import Example
 from src.openapi.cinema.schemas import StarIdInvalidTypeSchema
 
 
+def _get_field_name_is_too_short_value(**kwargs) -> dict:
+    value = {
+        "detail": [
+            {
+                "type": "string_too_short",
+                "loc": ["body", "name"],
+                "msg": None,
+                "input": "",
+                "ctx": None
+            }
+        ]
+    }
+    value["detail"][0].update(kwargs)
+    return value
+
+
 FIELD_NAME_IS_REQUIRED_EXAMPLE = Example(
     value={
         "detail": [
