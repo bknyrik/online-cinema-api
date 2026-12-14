@@ -206,7 +206,8 @@ async def get_certification_list(
 
 @router.get(
     "/certifications/{certification_id}/",
-    response_model=schemas.CertificationDetailResponseSchema
+    response_model=schemas.CertificationDetailResponseSchema,
+    description="Return certification by id if it exists."
 )
 async def get_certification_detail(
     certification_id: int,
