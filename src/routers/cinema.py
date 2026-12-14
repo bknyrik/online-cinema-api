@@ -179,7 +179,8 @@ async def update_genre(
     description=(
         "Deletes genre by id if it exists. "
         "Only authorized moderator or admin can delete a genre."
-    )
+    ),
+    responses=responses.DELETE_GENRE_RESPONSES
 )
 async def delete_genre(
     genre_id: int,
