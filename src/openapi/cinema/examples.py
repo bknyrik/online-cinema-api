@@ -1,5 +1,7 @@
 from fastapi.openapi.models import Example
 
+from src.openapi.cinema.schemas import StarIdInvalidTypeSchema
+
 
 FIELD_NAME_IS_REQUIRED_EXAMPLE = Example(
     value={
@@ -40,6 +42,10 @@ STAR_NAME_IS_TOO_LONG_EXAMPLE = Example(
             }
         ]
     }
+)
+
+STAR_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
+    value=StarIdInvalidTypeSchema().model_dump()
 )
 
 STAR_CREATE_INVALID_DATA_EXAMPLES = {
