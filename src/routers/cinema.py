@@ -238,7 +238,11 @@ async def create_certification(
 
 @router.put(
     "/certifications/{certification_id}/",
-    response_model=schemas.CertificationDetailResponseSchema
+    response_model=schemas.CertificationDetailResponseSchema,
+    description=(
+        "Takes data and returns updated certification if it exists."
+        " Only authorized moderator or admin can update a certification."
+    )
 )
 async def update_certification(
     certification_id: int,
