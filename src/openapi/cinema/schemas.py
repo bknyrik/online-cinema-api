@@ -1,6 +1,19 @@
 from pydantic import BaseModel
 
 
+_PARAMETER_ID_HAS_INVALID_TYPE_VALUE = [
+    {
+        "type": "int_parsing",
+        "loc": None,
+        "msg": (
+            "Input should be a valid integer, "
+            "unable to parse string as an integer"
+        ),
+        "input": "not a number"
+    }
+]
+
+
 class DirectorNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
