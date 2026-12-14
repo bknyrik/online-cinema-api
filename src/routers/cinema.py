@@ -317,7 +317,8 @@ async def create_director(
 
 @router.put(
     "/directors/{director_id}/",
-    response_model=schemas.DirectorDetailResponseSchema
+    response_model=schemas.DirectorDetailResponseSchema,
+    responses=responses.UPDATE_DIRECTOR_RESPONSES
 )
 async def update_director(
     director_id: int,
