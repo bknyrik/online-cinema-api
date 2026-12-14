@@ -16,6 +16,10 @@ _PARAMETER_ID_HAS_INVALID_TYPE_VALUE = [
 ]
 
 
+class GenreExistsSchema(BaseModel):
+    detail: str = "Genre with name 'Genre' exists"
+
+
 class GenreIdInvalidTypeSchema(BaseModel):
     detail: list[dict] = deepcopy(_PARAMETER_ID_HAS_INVALID_TYPE_VALUE)
     detail[0]["loc"] = ["path", "genre_id"]
