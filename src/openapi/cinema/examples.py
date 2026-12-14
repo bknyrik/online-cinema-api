@@ -81,6 +81,13 @@ CERTIFICATION_NAME_IS_TOO_LONG_EXAMPLE = Example(
     )
 )
 
+CERTIFICATION_CREATE_INVALID_DATA_EXAMPLES = {
+    "Name is too short": CERTIFICATION_NAME_IS_TOO_SHORT_EXAMPLE,
+    "Name is too long": CERTIFICATION_NAME_IS_TOO_LONG_EXAMPLE,
+    "Field name is required": FIELD_NAME_IS_REQUIRED_EXAMPLE,
+    "Field name has invalid type": FIELD_NAME_HAS_INVALID_TYPE_EXAMPLE
+}
+
 DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 5 characters",
