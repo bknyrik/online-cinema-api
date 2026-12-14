@@ -1,6 +1,9 @@
 from fastapi.openapi.models import Example
 
-from src.openapi.cinema.schemas import StarIdInvalidTypeSchema
+from src.openapi.cinema.schemas import (
+    StarIdInvalidTypeSchema,
+    DirectorIdInvalidTypeSchema
+)
 
 
 def _get_field_name_is_too_short_value(**kwargs) -> dict:
@@ -76,6 +79,10 @@ DIRECTOR_NAME_IS_TOO_LONG_EXAMPLE = Example(
         msg="String should have at most 128 characters",
         ctx={"max_length": 128}
     )
+)
+
+DIRECTOR_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
+    value=DirectorIdInvalidTypeSchema().model_dump()
 )
 
 DIRECTOR_CREATE_INVALID_DATA_EXAMPLES = {
