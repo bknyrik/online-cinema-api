@@ -191,7 +191,11 @@ async def delete_genre(
 
 @router.get(
     "/certifications/",
-    response_model=schemas.CertificationListResponseSchema
+    response_model=schemas.CertificationListResponseSchema,
+    description=(
+        "Returns list with certifications. "
+        "This list can be paginated."
+    )
 )
 async def get_certification_list(
     query_params: pagination.PaginationQuery,
