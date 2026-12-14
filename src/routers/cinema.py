@@ -251,7 +251,8 @@ async def create_certification(
     description=(
         "Takes data and returns updated certification if it exists."
         " Only authorized moderator or admin can update a certification."
-    )
+    ),
+    responses=responses.UPDATE_CERTIFICATION_RESPONSES
 )
 async def update_certification(
     certification_id: int,
