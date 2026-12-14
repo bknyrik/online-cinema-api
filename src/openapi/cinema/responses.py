@@ -53,7 +53,7 @@ UPDATE_STAR_RESPONSES = {
     status.HTTP_422_UNPROCESSABLE_CONTENT: {
         "content": {
             "application/json": {
-                "examples": examples.STAR_CREATE_INVALID_DATA_EXAMPLES
+                "examples": examples.STAR_UPDATE_INVALID_DATA_EXAMPLES
             }
         }
     }
