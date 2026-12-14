@@ -338,6 +338,10 @@ async def update_director(
 @router.delete(
     "/directors/{director_id}/",
      status_code=status.HTTP_204_NO_CONTENT,
+     description=(
+         "Deletes director by id if it exists."
+         " Only authorized moderator or admin can delete a director."
+     ),
      responses=responses.DIRECTOR_DELETE_RESPONSES
 )
 async def delete_director(
