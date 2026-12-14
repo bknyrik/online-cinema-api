@@ -2,7 +2,8 @@ from fastapi.openapi.models import Example
 
 from src.openapi.cinema.schemas import (
     StarIdInvalidTypeSchema,
-    DirectorIdInvalidTypeSchema
+    DirectorIdInvalidTypeSchema,
+    CertificationIdInvalidTypeSchema
 )
 
 
@@ -79,6 +80,10 @@ CERTIFICATION_NAME_IS_TOO_LONG_EXAMPLE = Example(
         msg="String should have at most 10 characters",
         ctx={"max_length": 10}
     )
+)
+
+CERTIFICATION_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
+    value=CertificationIdInvalidTypeSchema().model_dump()
 )
 
 CERTIFICATION_CREATE_INVALID_DATA_EXAMPLES = {
