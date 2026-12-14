@@ -270,7 +270,11 @@ async def delete_certification(
     )
 
 
-@router.get("/directors/", response_model=schemas.DirectorListResponseSchema)
+@router.get(
+    "/directors/",
+    response_model=schemas.DirectorListResponseSchema,
+    description="Returns list with directors. List can be paginated."
+)
 async def get_director_list(
     query_params: pagination.PaginationQuery,
     db: database.AsyncSessionDep,
