@@ -16,6 +16,10 @@ _PARAMETER_ID_HAS_INVALID_TYPE_VALUE = [
 ]
 
 
+class GenreNotFoundSchema(BaseModel):
+    detail: str = "Genre with id 0 not found"
+
+
 class CertificationNotFoundSchema(BaseModel):
     detail: str = "Director with id 999 not found"
 
