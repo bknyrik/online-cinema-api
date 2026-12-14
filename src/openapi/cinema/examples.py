@@ -40,17 +40,10 @@ DIRECTOR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
 )
 
 STAR_NAME_IS_TOO_SHORT_EXAMPLE = Example(
-    value={
-        "detail": [
-            {
-                "type": "string_too_short",
-                "loc": ["body", "name"],
-                "msg": "String should have at least 3 characters",
-                "input": "",
-                "ctx": {"min_length": 3}
-            }
-        ]
-    }
+    value=_get_field_name_is_too_short_value(
+        msg="String should have at least 3 characters",
+        ctx={"min_length": 3}
+    )
 )
 
 STAR_NAME_IS_TOO_LONG_EXAMPLE = Example(
