@@ -319,6 +319,10 @@ async def create_director(
 @router.put(
     "/directors/{director_id}/",
     response_model=schemas.DirectorDetailResponseSchema,
+    description=(
+        "Takes data and returns updated directory by id if it exists."
+        " Only authorized moderator or admin can update a directory."
+    ),
     responses=responses.UPDATE_DIRECTOR_RESPONSES
 )
 async def update_director(
