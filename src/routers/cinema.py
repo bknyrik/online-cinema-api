@@ -222,7 +222,11 @@ async def get_certification_detail(
 @router.post(
     "/certifications/",
     status_code=status.HTTP_201_CREATED,
-    response_model=schemas.CertificationDetailResponseSchema
+    response_model=schemas.CertificationDetailResponseSchema,
+    description=(
+        "Takes data and returns new certification. "
+        "Only authorized moderator or admin can create a certification."
+    )
 )
 async def create_certification(
     data: schemas.CertificationDataRequestSchema,
