@@ -28,6 +28,9 @@ LIST_STAR_RESPONSES = {
 
 DETAIL_STAR_RESPONSES = {
     status.HTTP_404_NOT_FOUND: {"model": cinema.StarNotFoundSchema},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "model": cinema.StarIdInvalidTypeSchema
+    }
 }
 
 
