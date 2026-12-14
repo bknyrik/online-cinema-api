@@ -175,7 +175,11 @@ async def update_genre(
 
 @router.delete(
     "/genres/{genre_id}/",
-    status_code=status.HTTP_204_NO_CONTENT
+    status_code=status.HTTP_204_NO_CONTENT,
+    description=(
+        "Deletes genre by id if it exists. "
+        "Only authorized moderator or admin can delete a genre."
+    )
 )
 async def delete_genre(
     genre_id: int,
