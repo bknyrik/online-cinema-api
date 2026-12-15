@@ -7,6 +7,18 @@ from src.openapi.pagination.schemas import PageNotFoundSchema
 from src.openapi.pagination.examples import PAGINATION_INVALID_QUERY_EXAMPLES
 
 
+GENRE_LIST_RESPONSES = {
+    status.HTTP_404_NOT_FOUND: {"model": PageNotFoundSchema},
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "content": {
+            "application/json": {
+                "examples": PAGINATION_INVALID_QUERY_EXAMPLES
+            }
+        }
+    }
+}
+
+
 GENRE_DETAIL_RESPONSES = {
     status.HTTP_404_NOT_FOUND: {
         "model": cinema.GenreNotFoundSchema
