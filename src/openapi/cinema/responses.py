@@ -7,6 +7,25 @@ from src.openapi.pagination.schemas import PageNotFoundSchema
 from src.openapi.pagination.examples import PAGINATION_INVALID_QUERY_EXAMPLES
 
 
+CREATE_GENRE_RESPONSES = {
+    status.HTTP_400_BAD_REQUEST: {
+        "model": cinema.GenreExistsSchema
+    },
+    status.HTTP_401_UNAUTHORIZED: {
+        "model": accounts.NotAuthenticatedSchema
+    },
+    status.HTTP_403_FORBIDDEN: {
+        "model": accounts.IsNotModeratorOrAdminSchema
+    },
+    status.HTTP_422_UNPROCESSABLE_CONTENT: {
+        "content": {
+            "application/json": {
+                "examples": examples.UPDATE_GENRE_INVALID_DATA_EXAMPLES
+            }
+        }
+    }
+}
+
 UPDATE_GENRE_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: {
         "model": cinema.GenreExistsSchema
