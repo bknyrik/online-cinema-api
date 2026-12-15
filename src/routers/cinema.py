@@ -110,7 +110,8 @@ async def upload_movie_image(
 
 @router.get(
     "/genres/",
-    response_model=schemas.GenreListResponseSchema
+    response_model=schemas.GenreListResponseSchema,
+    responses=responses.GENRE_LIST_RESPONSES
 )
 async def get_genre_list(
     query_params: pagination.PaginationQuery,
