@@ -75,6 +75,13 @@ GENRE_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     )
 )
 
+GENRE_NAME_IS_TOO_LONG_EXAMPLE = Example(
+    value=_get_field_name_is_too_long_value(
+        msg="String should have at most 64 characters",
+        ctx={"max_length": 64}
+    )
+)
+
 CERTIFICATION_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 1 characters",
