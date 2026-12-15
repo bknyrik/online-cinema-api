@@ -142,6 +142,10 @@ async def get_genre_detail(
     "/genres/",
     status_code=status.HTTP_201_CREATED,
     response_model=schemas.GenreDetailResponseSchema,
+    description=(
+        "Takes data and returns new genre. "
+        "Only authorized moderator or admin can create a genre"
+    ),
     responses=responses.CREATE_GENRE_RESPONSES
 )
 async def create_genre(
