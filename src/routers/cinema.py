@@ -141,7 +141,8 @@ async def get_genre_detail(
 @router.post(
     "/genres/",
     status_code=status.HTTP_201_CREATED,
-    response_model=schemas.GenreDetailResponseSchema
+    response_model=schemas.GenreDetailResponseSchema,
+    responses=responses.CREATE_GENRE_RESPONSES
 )
 async def create_genre(
     data: schemas.GenreDataRequestSchema,
