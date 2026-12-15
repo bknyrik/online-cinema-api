@@ -87,6 +87,13 @@ GENRE_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
     value=GenreIdInvalidTypeSchema().model_dump()
 )
 
+UPDATE_GENRE_INVALID_DATA_EXAMPLES = {
+    "Name is too short": GENRE_NAME_IS_TOO_SHORT_EXAMPLE,
+    "Name is too long": GENRE_NAME_IS_TOO_LONG_EXAMPLE,
+    "Field name is required": FIELD_NAME_IS_REQUIRED_EXAMPLE,
+    "Field name has invalid type": FIELD_NAME_HAS_INVALID_TYPE_EXAMPLE
+}
+
 CERTIFICATION_NAME_IS_TOO_SHORT_EXAMPLE = Example(
     value=_get_field_name_is_too_short_value(
         msg="String should have at least 1 characters",
