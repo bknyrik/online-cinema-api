@@ -158,6 +158,10 @@ async def create_genre(
 @router.put(
     "/genres/{genre_id}/",
     response_model=schemas.GenreDetailResponseSchema,
+    description=(
+        "Takes data and returns updated genre by id if it exists. "
+        "Only authorized moderator or admin can update a genre."
+    ),
     responses=responses.UPDATE_GENRE_RESPONSES
 )
 async def update_genre(
