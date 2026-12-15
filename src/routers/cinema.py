@@ -126,6 +126,9 @@ async def get_genre_list(
 @router.get(
     "/genres/{genre_id}/",
     response_model=schemas.GenreMoviesDetailResponseSchema,
+    description=(
+        "Returns genre by id if it exists and all related movies with it."
+    ),
     responses=responses.GENRE_DETAIL_RESPONSES
 )
 async def get_genre_detail(
