@@ -3,7 +3,8 @@ from fastapi.openapi.models import Example
 from src.openapi.cinema.schemas import (
     StarIdInvalidTypeSchema,
     DirectorIdInvalidTypeSchema,
-    CertificationIdInvalidTypeSchema
+    CertificationIdInvalidTypeSchema,
+    GenreIdInvalidTypeSchema
 )
 
 
@@ -80,6 +81,10 @@ GENRE_NAME_IS_TOO_LONG_EXAMPLE = Example(
         msg="String should have at most 64 characters",
         ctx={"max_length": 64}
     )
+)
+
+GENRE_ID_HAS_INVALID_TYPE_EXAMPLE = Example(
+    value=GenreIdInvalidTypeSchema().model_dump()
 )
 
 CERTIFICATION_NAME_IS_TOO_SHORT_EXAMPLE = Example(
