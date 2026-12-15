@@ -111,6 +111,10 @@ async def upload_movie_image(
 @router.get(
     "/genres/",
     response_model=schemas.GenreListResponseSchema,
+    description=(
+        "Returns list with genres and movie count for each."
+        " This list can be paginated."
+    ),
     responses=responses.GENRE_LIST_RESPONSES
 )
 async def get_genre_list(
